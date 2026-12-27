@@ -16,7 +16,7 @@ jobs:
         run: dotnet --info
 
       - name: Publish Backend
-        run: dotnet publish ./BE/BE.csproj -c Release -o ./artifacts/be
+        run: dotnet publish ./BE/src/Marina.Api/Marina.Api.csproj -c Release -o ./artifacts/be
 
       - name: Publish Blazor WASM Frontend
         run: dotnet publish ./FE/FE.csproj -c Release -o ./artifacts/fe
