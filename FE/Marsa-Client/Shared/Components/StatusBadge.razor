@@ -1,0 +1,33 @@
+@namespace Marsa.Client.Shared.Components
+
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full text-label-sm font-medium @_classes">
+    @if (ShowDot)
+    {
+        <span class="w-1.5 h-1.5 rounded-full @_dotColor"></span>
+    }
+    @Text
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Text    { get; set; } = "";
+    [Parameter]                 public string Variant { get; set; } = "default"; // active | warning | error | info | default
+    [Parameter]                 public bool   ShowDot { get; set; } = true;
+
+    private string _classes => Variant switch
+    {
+        "active"  => "bg-tertiary/10 text-tertiary border border-tertiary/30",
+        "warning" => "bg-primary-fixed/10 text-primary-fixed border border-primary-fixed/30",
+        "error"   => "bg-error-container text-on-error-container border border-error/30",
+        "info"    => "bg-secondary/10 text-secondary border border-secondary/30",
+        _         => "bg-surface-container text-on-surface-variant border border-outline-variant/50"
+    };
+
+    private string _dotColor => Variant switch
+    {
+        "active"  => "bg-tertiary",
+        "warning" => "bg-primary-fixed",
+        "error"   => "bg-error",
+        "info"    => "bg-secondary",
+        _         => "bg-outline"
+    };
+}

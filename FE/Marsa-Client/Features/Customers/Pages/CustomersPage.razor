@@ -1,0 +1,50 @@
+@page "/customers"
+@namespace Marsa.Client.Features.Customers.Pages
+@inject Marsa.Client.Features.Customers.Services.CustomersService CustomersService
+
+<PageTitle>سجل العملاء — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="سجل العملاء" Subtitle="إدارة بيانات العملاء والزبائن" Icon="groups">
+    <Actions>
+        <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            عميل جديد
+        </button>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+<DataTable TItem="Marsa.Client.Features.Customers.Models.CustomerDto"
+           Items="_customers" IsLoading="_loading" TotalCount="_total" Page="_page" PageSize="20"
+           PageChanged="p => { _page = p; _ = LoadAsync(); }"
+           EmptyIcon="groups" EmptyTitle="لا يوجد عملاء">
+    <HeaderTemplate>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الجوال</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الهوية</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">البريد</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+    </HeaderTemplate>
+    <RowTemplate Context="c">
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface font-medium">@c.FullName</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(c.Mobile ?? "—")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(c.NationalId ?? "—")</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(c.Email ?? "—")</td>
+        <td class="px-space-md py-space-sm"><StatusBadge Text="@(c.IsActive ? "نشط" : "موقوف")" Variant="@(c.IsActive ? "active" : "error")" /></td>
+    </RowTemplate>
+</DataTable>
+
+@code {
+    private List<Marsa.Client.Features.Customers.Models.CustomerDto> _customers = [];
+    private bool _loading = true;
+    private int  _page = 1, _total = 0;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        var r = await CustomersService.GetCustomersAsync(_page);
+        if (r.IsSuccess && r.Value is not null) { _customers = r.Value.Items.ToList(); _total = r.Value.Total; }
+        _loading = false;
+    }
+}

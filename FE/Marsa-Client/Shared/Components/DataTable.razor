@@ -1,0 +1,78 @@
+@namespace Marsa.Client.Shared.Components
+@typeparam TItem
+
+<div class="w-full overflow-x-auto rounded-xl border border-outline-variant/20">
+    <table class="w-full min-w-[640px] border-collapse">
+        <thead class="sticky top-0 z-10">
+            <tr class="bg-surface-container-lowest/95 border-b border-outline-variant/30">
+                @HeaderTemplate
+            </tr>
+        </thead>
+        <tbody>
+            @if (IsLoading)
+            {
+                <tr>
+                    <td colspan="99" class="py-space-xl text-center">
+                        <LoadingSpinner Message="جاري تحميل البيانات..." />
+                    </td>
+                </tr>
+            }
+            else if (!Items.Any())
+            {
+                <tr>
+                    <td colspan="99" class="py-space-xl text-center">
+                        <EmptyState Icon="@EmptyIcon" Title="@EmptyTitle" Subtitle="@EmptySubtitle" />
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Items)
+                {
+                    <tr class="tbl-row border-b border-outline-variant/10 @(RowClass?.Invoke(item) ?? "")">
+                        @RowTemplate(item)
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @if (TotalCount > PageSize && !IsLoading)
+    {
+        <div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container-lowest/50 border-t border-outline-variant/20">
+            <span class="text-label-sm text-on-surface-variant">
+                عرض @((Page - 1) * PageSize + 1)–@(Math.Min(Page * PageSize, TotalCount)) من @TotalCount
+            </span>
+            <div class="flex items-center gap-space-xs">
+                <button class="px-space-sm py-1 rounded-lg text-body-sm text-on-surface-variant hover:bg-surface-container-high disabled:opacity-40 transition-colors"
+                        disabled="@(Page <= 1)"
+                        @onclick="() => PageChanged.InvokeAsync(Page - 1)">
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                </button>
+                <span class="text-label-md text-on-surface px-space-sm">@Page / @TotalPages</span>
+                <button class="px-space-sm py-1 rounded-lg text-body-sm text-on-surface-variant hover:bg-surface-container-high disabled:opacity-40 transition-colors"
+                        disabled="@(Page >= TotalPages)"
+                        @onclick="() => PageChanged.InvokeAsync(Page + 1)">
+                    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<TItem>       Items          { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment           HeaderTemplate { get; set; } = null!;
+    [Parameter, EditorRequired] public RenderFragment<TItem>    RowTemplate    { get; set; } = null!;
+    [Parameter]                 public bool                     IsLoading      { get; set; }
+    [Parameter]                 public int                      TotalCount     { get; set; }
+    [Parameter]                 public int                      Page           { get; set; } = 1;
+    [Parameter]                 public int                      PageSize       { get; set; } = 20;
+    [Parameter]                 public EventCallback<int>       PageChanged    { get; set; }
+    [Parameter]                 public string                   EmptyIcon      { get; set; } = "inbox";
+    [Parameter]                 public string                   EmptyTitle     { get; set; } = "لا توجد بيانات";
+    [Parameter]                 public string                   EmptySubtitle  { get; set; } = "";
+    [Parameter]                 public Func<TItem, string>?     RowClass       { get; set; }
+
+    private int TotalPages => PageSize > 0 ? (int)Math.Ceiling((double)TotalCount / PageSize) : 1;
+}

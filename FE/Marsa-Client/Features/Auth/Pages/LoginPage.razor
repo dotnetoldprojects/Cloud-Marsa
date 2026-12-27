@@ -1,0 +1,134 @@
+@page "/login"
+@layout Marsa.Client.Shared.Layouts.AuthLayout
+@namespace Marsa.Client.Features.Auth.Pages
+@inject Marsa.Client.Features.Auth.Services.AuthService AuthService
+@inject NavigationManager Nav
+@inject Marsa.Client.Core.Abstractions.ITokenProvider TokenProvider
+
+<PageTitle>تسجيل الدخول — مرسى اللؤلؤة</PageTitle>
+
+<div class="relative z-10 w-full max-w-[520px] flex flex-col items-center">
+    <!-- Badge -->
+    <div class="flex items-center gap-space-sm mb-space-md px-space-md py-space-xs rounded-full bg-surface-container-high/60 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-tertiary status-live"></span>
+        <span class="text-label-sm text-tertiary tracking-wide uppercase">نظام العمليات المينائية • آمن ومشفر</span>
+    </div>
+
+    <!-- Card -->
+    <div class="w-full bg-surface-container/85 backdrop-blur-2xl rounded-xl p-space-xl shadow-2xl relative overflow-hidden">
+        <!-- Top glow -->
+        <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-tertiary to-transparent opacity-80"></div>
+
+        <!-- Logo -->
+        <div class="flex flex-col items-center text-center mb-space-lg">
+            <div class="w-16 h-16 rounded-xl bg-surface-container-highest/90 flex items-center justify-center shadow-lg mb-space-md relative">
+                <div class="absolute inset-0 rounded-xl bg-primary-container/30 blur-md"></div>
+                <span class="material-symbols-outlined text-[36px] text-secondary relative z-10">anchor</span>
+            </div>
+            <h1 class="text-display-md text-on-surface font-bold">مرسى اللؤلؤة</h1>
+            <p class="text-label-md text-tertiary uppercase tracking-widest mt-1">Marsa Al-Lu'lu'ah Marina ERP</p>
+        </div>
+
+        <!-- Error banner -->
+        <Marsa.Client.Shared.Components.AlertBanner Message="@_errorMessage" Variant="error" />
+
+        <!-- Form -->
+        <EditForm Model="_model" OnValidSubmit="HandleLogin" class="space-y-space-md">
+            <DataAnnotationsValidator />
+
+            <!-- Username -->
+            <div class="flex flex-col gap-1">
+                <label class="text-label-md text-on-surface-variant">اسم المستخدم</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline-variant text-[18px] pointer-events-none">person</span>
+                    <InputText @bind-Value="_model.Username"
+                               class="w-full h-10 pr-9 pl-space-md rounded-lg bg-surface-container-lowest/80 text-on-surface text-body-md border border-outline-variant/40 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary placeholder:text-outline"
+                               placeholder="أدخل اسم المستخدم" autocomplete="username" />
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1">
+                <label class="text-label-md text-on-surface-variant">كلمة المرور</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline-variant text-[18px] pointer-events-none">lock</span>
+                    <InputText @bind-Value="_model.Password" type="@(_showPassword ? "text" : "password")"
+                               class="w-full h-10 pr-9 pl-10 rounded-lg bg-surface-container-lowest/80 text-on-surface text-body-md border border-outline-variant/40 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary placeholder:text-outline"
+                               placeholder="••••••••" autocomplete="current-password" />
+                    <button type="button"
+                            class="absolute left-space-sm top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface transition-colors"
+                            @onclick="() => _showPassword = !_showPassword">
+                        <span class="material-symbols-outlined text-[18px]">@(_showPassword ? "visibility_off" : "visibility")</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="w-full h-11 rounded-lg bg-primary-container text-on-primary-container font-semibold text-body-lg flex items-center justify-center gap-space-sm hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-space-sm"
+                    disabled="@_isLoading">
+                @if (_isLoading)
+                {
+                    <span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+                    <span>جاري تسجيل الدخول...</span>
+                }
+                else
+                {
+                    <span class="material-symbols-outlined text-[20px]">login</span>
+                    <span>تسجيل الدخول</span>
+                }
+            </button>
+        </EditForm>
+
+        <!-- Footer -->
+        <p class="text-center text-label-sm text-on-surface-variant mt-space-lg">
+            نظام إدارة المرسى البحري — نسخة 1.0
+        </p>
+    </div>
+</div>
+
+@code {
+    private sealed class LoginForm
+    {
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+    }
+
+    private readonly LoginForm _model = new();
+    private bool   _isLoading    = false;
+    private bool   _showPassword = false;
+    private string _errorMessage = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await TokenProvider.IsAuthenticatedAsync())
+            Nav.NavigateTo("/", replace: true);
+    }
+
+    private async Task HandleLogin()
+    {
+        _isLoading = true;
+        _errorMessage = "";
+        try
+        {
+            var result = await AuthService.LoginAsync(
+                new Marsa.Client.Features.Auth.Models.LoginRequest(_model.Username, _model.Password));
+
+            if (result.IsSuccess)
+            {
+                var destination = result.Value!.User.MustChangePassword
+                    ? "/change-password"
+                    : "/";
+                Nav.NavigateTo(destination, forceLoad: true);
+            }
+            else
+            {
+                _errorMessage = result.Error?.Message ?? "فشل تسجيل الدخول.";
+            }
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+}

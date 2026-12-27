@@ -1,0 +1,87 @@
+@page "/payments"
+@namespace Marsa.Client.Features.Payments.Pages
+@inject Marsa.Client.Features.Payments.Services.PaymentsService PaymentsService
+
+<PageTitle>المدفوعات والفواتير — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="المدفوعات والفواتير" Subtitle="سجل الفواتير والمدفوعات" Icon="receipt_long" />
+
+<!-- Tabs -->
+<div class="flex gap-space-sm mb-space-md border-b border-outline-variant/20 overflow-x-auto">
+    <button class="pb-space-sm px-space-md text-body-md whitespace-nowrap transition-colors @(_tab == 0 ? "text-tertiary border-b-2 border-tertiary font-semibold" : "text-on-surface-variant hover:text-on-surface")"
+            @onclick="() => { _tab = 0; _ = LoadAsync(); }">الفواتير</button>
+    <button class="pb-space-sm px-space-md text-body-md whitespace-nowrap transition-colors @(_tab == 1 ? "text-tertiary border-b-2 border-tertiary font-semibold" : "text-on-surface-variant hover:text-on-surface")"
+            @onclick="() => { _tab = 1; _ = LoadAsync(); }">المدفوعات</button>
+</div>
+
+@if (_tab == 0)
+{
+    <DataTable TItem="Marsa.Client.Features.Payments.Models.InvoiceDto"
+               Items="_invoices" IsLoading="_loading" TotalCount="_iTotal" Page="_iPage" PageSize="20"
+               PageChanged="p => { _iPage = p; _ = LoadAsync(); }"
+               EmptyIcon="receipt_long" EmptyTitle="لا توجد فواتير">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">تاريخ الإصدار</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الإجمالي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المدفوع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المتبقي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="inv">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@inv.InvoiceNo</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@inv.IssuedAt.ToString("dd/MM/yyyy HH:mm")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@inv.GrandTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@inv.PaidTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono @(inv.OutstandingAmount > 0 ? "text-error" : "text-tertiary")">@inv.OutstandingAmount.ToString("N2")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@InvStatusLabel(inv.Status)" Variant="@InvStatusVariant(inv.Status)" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else
+{
+    <DataTable TItem="Marsa.Client.Features.Payments.Models.PaymentDto"
+               Items="_payments" IsLoading="_loading" TotalCount="_pTotal" Page="_pPage" PageSize="20"
+               PageChanged="p => { _pPage = p; _ = LoadAsync(); }"
+               EmptyIcon="payments" EmptyTitle="لا توجد مدفوعات">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">طريقة الدفع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المبلغ</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">التاريخ</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المرجع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="p">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@p.Id</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@p.PaymentMethodNameAr</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@p.Amount.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@p.PaidAt.ToString("dd/MM HH:mm")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(p.ReferenceNo ?? "—")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@PayStatusLabel(p.Status)" Variant="@PayStatusVariant(p.Status)" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+
+@code {
+    private int _tab = 0;
+    private bool _loading = true;
+    private List<Marsa.Client.Features.Payments.Models.InvoiceDto> _invoices = [];
+    private List<Marsa.Client.Features.Payments.Models.PaymentDto> _payments = [];
+    private int _iPage = 1, _iTotal = 0, _pPage = 1, _pTotal = 0;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        if (_tab == 0) { var r = await PaymentsService.GetInvoicesAsync(_iPage); if (r.IsSuccess && r.Value is not null) { _invoices = r.Value.Items.ToList(); _iTotal = r.Value.Total; } }
+        else           { var r = await PaymentsService.GetPaymentsAsync(_pPage); if (r.IsSuccess && r.Value is not null) { _payments = r.Value.Items.ToList(); _pTotal = r.Value.Total; } }
+        _loading = false;
+    }
+
+    private static string InvStatusLabel(byte s)  => s switch { 1 => "مسودة", 2 => "مصدرة", 3 => "ملغاة", _ => "—" };
+    private static string InvStatusVariant(byte s) => s switch { 1 => "default", 2 => "active", 3 => "error", _ => "default" };
+    private static string PayStatusLabel(byte s)   => s switch { 1 => "معلق", 2 => "مؤكد", 3 => "مسترجع", _ => "—" };
+    private static string PayStatusVariant(byte s) => s switch { 1 => "warning", 2 => "active", 3 => "info", _ => "default" };
+}

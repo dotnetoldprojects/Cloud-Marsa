@@ -1,0 +1,45 @@
+@namespace Marsa.Client.Shared.Components
+
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-sm relative overflow-hidden">
+    <!-- Glow -->
+    <div class="absolute top-0 left-0 w-32 h-32 rounded-full blur-3xl opacity-10 pointer-events-none @_glowColor"></div>
+
+    <div class="flex items-start justify-between relative z-10">
+        <div class="flex flex-col gap-0.5">
+            <span class="text-label-md text-on-surface-variant">@Label</span>
+            <span class="font-mono text-data-mono-lg text-on-surface">@Value</span>
+            @if (!string.IsNullOrEmpty(Sub))
+            {
+                <span class="text-label-sm text-on-surface-variant">@Sub</span>
+            }
+        </div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center @_iconBg">
+            <span class="material-symbols-outlined text-[22px] @_iconColor">@Icon</span>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(TrendLabel))
+    {
+        <div class="flex items-center gap-1 relative z-10">
+            <span class="material-symbols-outlined text-[14px] @_trendColor">
+                @(TrendUp ? "trending_up" : "trending_down")
+            </span>
+            <span class="text-label-sm @_trendColor">@TrendLabel</span>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label      { get; set; } = "";
+    [Parameter, EditorRequired] public string Value      { get; set; } = "";
+    [Parameter]                 public string Icon       { get; set; } = "analytics";
+    [Parameter]                 public string Sub        { get; set; } = "";
+    [Parameter]                 public string TrendLabel { get; set; } = "";
+    [Parameter]                 public bool   TrendUp    { get; set; } = true;
+    [Parameter]                 public string Color      { get; set; } = "tertiary"; // tertiary | primary | secondary | error
+
+    private string _iconBg    => Color switch { "primary" => "bg-primary-container/30", "secondary" => "bg-secondary/10", "error" => "bg-error-container/30", _ => "bg-tertiary-container/30" };
+    private string _iconColor => Color switch { "primary" => "text-primary", "secondary" => "text-secondary", "error" => "text-error", _ => "text-tertiary" };
+    private string _glowColor => Color switch { "primary" => "bg-primary", "secondary" => "bg-secondary", "error" => "bg-error", _ => "bg-tertiary" };
+    private string _trendColor => TrendUp ? "text-tertiary" : "text-error";
+}

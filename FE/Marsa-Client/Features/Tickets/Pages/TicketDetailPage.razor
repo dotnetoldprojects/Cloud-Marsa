@@ -1,0 +1,218 @@
+@page "/tickets/{Id:int}"
+@namespace Marsa.Client.Features.Tickets.Pages
+@inject Marsa.Client.Features.Tickets.Services.TicketsService TicketsService
+@inject NavigationManager Nav
+
+<PageTitle>تذكرة #@Id — مرسى اللؤلؤة</PageTitle>
+
+@if (_loading)
+{
+    <Marsa.Client.Shared.Components.LoadingSpinner Message="جاري تحميل بيانات التذكرة..." />
+}
+else if (_ticket is null)
+{
+    <Marsa.Client.Shared.Components.EmptyState Icon="error" Title="التذكرة غير موجودة">
+        <Action>
+            <a href="/tickets" class="text-tertiary hover:underline text-body-md">العودة للقائمة</a>
+        </Action>
+    </Marsa.Client.Shared.Components.EmptyState>
+}
+else
+{
+    <Marsa.Client.Shared.Components.PageHeader
+        Title="@($"تذكرة #{_ticket.TicketNo}")"
+        Subtitle="تفاصيل الرحلة والفاتورة"
+        Icon="confirmation_number">
+        <Actions>
+            @if (_ticket.Status == 1)
+            {
+                <button class="h-9 px-space-md rounded-lg bg-tertiary-container text-on-tertiary-container text-body-md font-semibold flex items-center gap-space-xs hover:opacity-80 transition-opacity"
+                        @onclick="StartTicket" disabled="@_isBusy">
+                    <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                    بدء الرحلة
+                </button>
+                <button class="h-9 px-space-md rounded-lg border border-error/40 text-error text-body-md font-semibold flex items-center gap-space-xs hover:bg-error-container/20 transition-colors"
+                        @onclick="() => _showCancelModal = true">
+                    <span class="material-symbols-outlined text-[18px]">cancel</span>
+                    إلغاء
+                </button>
+            }
+            @if (_ticket.Status == 2)
+            {
+                <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors"
+                        @onclick="CompleteTicket" disabled="@_isBusy">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    إنهاء الرحلة
+                </button>
+            }
+        </Actions>
+    </Marsa.Client.Shared.Components.PageHeader>
+
+    <Marsa.Client.Shared.Components.AlertBanner Message="@_errorMessage" Variant="error" />
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
+
+        <!-- Main Info -->
+        <div class="xl:col-span-2 space-y-space-md">
+            <!-- Status + Key Numbers -->
+            <div class="bg-surface-container-low rounded-xl p-space-lg">
+                <div class="flex items-center justify-between mb-space-md">
+                    <StatusBadge Text="@StatusLabel(_ticket.Status)" Variant="@StatusVariant(_ticket.Status)" ShowDot="true" />
+                    <span class="font-mono text-data-mono-lg text-on-surface">@_ticket.InvoiceGrandTotal.ToString("N2") ر.س</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-space-md">
+                    @Field("رقم الفاتورة",   $"#{_ticket.InvoiceNo}",           true)
+                    @Field("الأصل",           $"أصل #{_ticket.AssetId}",         false)
+                    @Field("السائق",          _ticket.DriverId.HasValue ? $"سائق #{_ticket.DriverId}" : "—", false)
+                    @Field("العميل",          _ticket.CustomerId.HasValue ? $"عميل #{_ticket.CustomerId}" : "بدون عميل", false)
+                    @Field("المدة المخططة",   $"{_ticket.PlannedMinutes} دقيقة", false)
+                    @Field("وقت البداية",     _ticket.StartAt.ToString("HH:mm — dd/MM/yyyy"), true)
+                    @Field("النهاية المخططة", _ticket.PlannedEndAt.ToString("HH:mm — dd/MM/yyyy"), true)
+                    @if (_ticket.ActualEndAt.HasValue)
+                    {
+                        @Field("النهاية الفعلية", _ticket.ActualEndAt.Value.ToString("HH:mm — dd/MM/yyyy"), true)
+                    }
+                </div>
+            </div>
+
+            <!-- Companions -->
+            @if (_ticket.Companions.Count > 0)
+            {
+                <div class="bg-surface-container-low rounded-xl p-space-lg">
+                    <h3 class="text-headline-sm text-on-surface mb-space-sm">المرافقون (@_ticket.Companions.Count)</h3>
+                    <div class="space-y-1">
+                        @foreach (var c in _ticket.Companions)
+                        {
+                            <div class="flex items-center gap-space-sm py-space-xs border-b border-outline-variant/10">
+                                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+                                <span class="text-body-sm text-on-surface">عميل #@c.CustomerId</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Notes -->
+            @if (!string.IsNullOrEmpty(_ticket.Notes))
+            {
+                <div class="bg-surface-container-low rounded-xl p-space-lg">
+                    <h3 class="text-headline-sm text-on-surface mb-space-sm">ملاحظات</h3>
+                    <p class="text-body-sm text-on-surface-variant">@_ticket.Notes</p>
+                </div>
+            }
+        </div>
+
+        <!-- Sidebar: Cancellation info or timeline -->
+        <div class="space-y-space-md">
+            <div class="bg-surface-container-low rounded-xl p-space-lg">
+                <h3 class="text-headline-sm text-on-surface mb-space-md">تاريخ التذكرة</h3>
+                <div class="space-y-space-sm">
+                    @Timeline("confirmation_number", "إصدار التذكرة",  _ticket.CreatedAt.ToString("HH:mm dd/MM"), "tertiary")
+                    @if (_ticket.Status >= 2) { @Timeline("play_arrow", "بدء الرحلة", _ticket.StartAt.ToString("HH:mm dd/MM"), "secondary") }
+                    @if (_ticket.ActualEndAt.HasValue) { @Timeline("check_circle", "انتهاء الرحلة", _ticket.ActualEndAt.Value.ToString("HH:mm dd/MM"), "primary") }
+                    @if (_ticket.Status == 4) { @Timeline("cancel", "إلغاء التذكرة", _ticket.CancelledAt?.ToString("HH:mm dd/MM") ?? "", "error") }
+                </div>
+                @if (_ticket.Status == 4 && !string.IsNullOrEmpty(_ticket.CancelReason))
+                {
+                    <div class="mt-space-md p-space-sm rounded-lg bg-error-container/10 border border-error/20">
+                        <p class="text-label-sm text-error font-medium">سبب الإلغاء:</p>
+                        <p class="text-body-sm text-on-surface-variant mt-0.5">@_ticket.CancelReason</p>
+                    </div>
+                }
+            </div>
+            <a href="/tickets"
+               class="flex items-center gap-space-xs text-on-surface-variant hover:text-tertiary text-body-sm transition-colors">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                العودة لقائمة التذاكر
+            </a>
+        </div>
+    </div>
+}
+
+<!-- Cancel Modal -->
+<Marsa.Client.Shared.Components.Modal IsOpen="_showCancelModal"
+                                      IsOpenChanged="v => _showCancelModal = v"
+                                      Title="إلغاء التذكرة">
+    <Body>
+        <div class="flex flex-col gap-space-md">
+            <p class="text-body-md text-on-surface-variant">هل أنت متأكد من إلغاء التذكرة #@(_ticket?.TicketNo)؟</p>
+            <div class="flex flex-col gap-1">
+                <label class="text-label-md text-on-surface-variant">سبب الإلغاء *</label>
+                <textarea class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-error resize-none h-20"
+                          placeholder="أدخل سبب الإلغاء..." @bind="_cancelReason"></textarea>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="h-9 px-space-md rounded-lg border border-outline-variant/40 text-on-surface-variant text-body-md hover:bg-surface-container-high transition-colors"
+                @onclick="() => _showCancelModal = false">تراجع</button>
+        <button class="h-9 px-space-md rounded-lg bg-error-container text-on-error-container text-body-md font-semibold hover:opacity-80 transition-opacity disabled:opacity-50"
+                disabled="@(string.IsNullOrWhiteSpace(_cancelReason) || _isBusy)"
+                @onclick="CancelTicket">تأكيد الإلغاء</button>
+    </Footer>
+</Marsa.Client.Shared.Components.Modal>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Marsa.Client.Features.Tickets.Models.TicketDto? _ticket;
+    private bool   _loading         = true;
+    private bool   _isBusy          = false;
+    private bool   _showCancelModal  = false;
+    private string _errorMessage     = "";
+    private string _cancelReason     = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var r = await TicketsService.GetByIdAsync(Id);
+        _ticket  = r.IsSuccess ? r.Value : null;
+        _loading = false;
+    }
+
+    private async Task StartTicket()
+    {
+        _isBusy = true; _errorMessage = "";
+        var r = await TicketsService.StartAsync(Id);
+        if (r.IsSuccess) _ticket = r.Value;
+        else _errorMessage = r.Error?.Message ?? "فشل بدء الرحلة.";
+        _isBusy = false;
+    }
+
+    private async Task CompleteTicket()
+    {
+        _isBusy = true; _errorMessage = "";
+        var r = await TicketsService.CompleteAsync(Id, new Marsa.Client.Features.Tickets.Models.CompleteTicketRequest(null, null));
+        if (r.IsSuccess) _ticket = r.Value;
+        else _errorMessage = r.Error?.Message ?? "فشل إنهاء الرحلة.";
+        _isBusy = false;
+    }
+
+    private async Task CancelTicket()
+    {
+        _isBusy = true; _errorMessage = "";
+        var r = await TicketsService.CancelAsync(Id, new Marsa.Client.Features.Tickets.Models.CancelTicketRequest(_cancelReason));
+        if (r.IsSuccess) { _ticket = r.Value; _showCancelModal = false; }
+        else _errorMessage = r.Error?.Message ?? "فشل الإلغاء.";
+        _isBusy = false;
+    }
+
+    private static string StatusLabel(byte s) => s switch { 1 => "مصدرة", 2 => "جارية", 3 => "منتهية", 4 => "ملغاة", _ => "—" };
+    private static string StatusVariant(byte s) => s switch { 1 => "info", 2 => "active", 3 => "default", 4 => "error", _ => "default" };
+
+    private static RenderFragment Field(string label, string value, bool mono) =>
+        @<div class="flex flex-col gap-0.5">
+            <span class="text-label-sm text-on-surface-variant">@label</span>
+            <span class="@(mono ? "font-mono text-data-mono" : "text-body-sm") text-on-surface">@value</span>
+        </div>;
+
+    private static RenderFragment Timeline(string icon, string label, string time, string color) =>
+        @<div class="flex items-start gap-space-sm">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-variant">@icon</span>
+            </div>
+            <div>
+                <p class="text-body-sm text-on-surface">@label</p>
+                <p class="font-mono text-data-mono text-on-surface-variant">@time</p>
+            </div>
+        </div>;
+}

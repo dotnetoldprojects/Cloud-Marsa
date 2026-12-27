@@ -1,0 +1,18 @@
+{
+  "name": "مرسى اللؤلؤة | نظام الإدارة البحرية",
+  "short_name": "مرسى اللؤلؤة",
+  "description": "نظام إدارة المرسى البحري — التذاكر، الحجوزات، الأسطول، المدفوعات والتقارير.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#021425",
+  "theme_color": "#021425",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

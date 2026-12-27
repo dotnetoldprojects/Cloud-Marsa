@@ -1,0 +1,23 @@
+@namespace Marsa.Client.Shared.Components
+
+<div class="flex flex-col items-center justify-center gap-space-md py-space-xl text-center">
+    <span class="material-symbols-outlined text-[48px] text-outline">@Icon</span>
+    <div>
+        <p class="text-headline-sm text-on-surface-variant">@Title</p>
+        @if (!string.IsNullOrEmpty(Subtitle))
+        {
+            <p class="text-body-sm text-outline mt-1">@Subtitle</p>
+        }
+    </div>
+    @if (Action is not null)
+    {
+        <div>@Action</div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Icon     { get; set; } = "inbox";
+    [Parameter] public string Title    { get; set; } = "لا توجد بيانات";
+    [Parameter] public string Subtitle { get; set; } = "";
+    [Parameter] public RenderFragment? Action { get; set; }
+}

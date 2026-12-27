@@ -1,0 +1,218 @@
+@page "/tickets/new"
+@namespace Marsa.Client.Features.Tickets.Pages
+@inject Marsa.Client.Features.Tickets.Services.TicketsService TicketsService
+@inject Marsa.Client.Core.Abstractions.IApiClient Api
+@inject NavigationManager Nav
+
+<PageTitle>تذكرة جديدة — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader
+    Title="إصدار تذكرة جديدة"
+    Subtitle="حجز وإصدار تذكرة رحلة أو جلسة"
+    Icon="confirmation_number" />
+
+<Marsa.Client.Shared.Components.AlertBanner Message="@_errorMessage" Variant="error" />
+<Marsa.Client.Shared.Components.AlertBanner Message="@_successMessage" Variant="success" />
+
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
+
+    <!-- FORM -->
+    <div class="xl:col-span-2 bg-surface-container-low rounded-xl p-space-lg space-y-space-md">
+        <h2 class="text-headline-sm text-on-surface mb-space-md flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-[20px] text-tertiary">edit_note</span>
+            بيانات التذكرة
+        </h2>
+
+        <!-- Asset -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">الأصل (المركب / الجت سكي) *</label>
+            <select class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                    @bind="_form.AssetId">
+                <option value="0">— اختر الأصل —</option>
+                @foreach (var a in _assets)
+                {
+                    <option value="@a.Id">@a.Name (@a.AssetTypeNameAr)</option>
+                }
+            </select>
+        </div>
+
+        <!-- Duration -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">المدة *</label>
+            <select class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                    @bind="_form.DurationId">
+                <option value="0">— اختر المدة —</option>
+                @foreach (var d in _durations)
+                {
+                    <option value="@d.Id">@d.NameAr (@d.Minutes دقيقة) — @d.BasePrice.ToString("N2") ر.س</option>
+                }
+            </select>
+        </div>
+
+        <!-- Customer -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">العميل (اختياري)</label>
+            <input class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                   placeholder="رقم العميل أو اتركه فارغاً" type="number" min="0"
+                   @bind="_form.CustomerIdRaw" />
+        </div>
+
+        <!-- Driver -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">السائق (اختياري)</label>
+            <select class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                    @bind="_form.DriverIdRaw">
+                <option value="0">— بدون سائق —</option>
+                @foreach (var d in _drivers)
+                {
+                    <option value="@d.Id">@d.FullName</option>
+                }
+            </select>
+        </div>
+
+        <!-- Start time -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">وقت البداية (يُترك فارغاً للوقت الحالي)</label>
+            <input class="h-10 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                   type="datetime-local" @bind="_form.StartAt" />
+        </div>
+
+        <!-- Notes -->
+        <div class="flex flex-col gap-1">
+            <label class="text-label-md text-on-surface-variant">ملاحظات</label>
+            <textarea class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary resize-none h-20"
+                      placeholder="ملاحظات إضافية..."
+                      @bind="_form.Notes"></textarea>
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md h-fit xl:sticky xl:top-28">
+        <h2 class="text-headline-sm text-on-surface flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-[20px] text-tertiary">receipt</span>
+            ملخص التذكرة
+        </h2>
+        <div class="space-y-space-sm">
+            <div class="flex justify-between py-space-xs border-b border-outline-variant/10">
+                <span class="text-body-sm text-on-surface-variant">الأصل</span>
+                <span class="text-body-sm text-on-surface">@(_assets.FirstOrDefault(a => a.Id == _form.AssetId)?.Name ?? "—")</span>
+            </div>
+            <div class="flex justify-between py-space-xs border-b border-outline-variant/10">
+                <span class="text-body-sm text-on-surface-variant">المدة</span>
+                <span class="text-body-sm text-on-surface">@(_selectedDuration?.NameAr ?? "—")</span>
+            </div>
+            <div class="flex justify-between py-space-xs border-b border-outline-variant/10">
+                <span class="text-body-sm text-on-surface-variant">السعر</span>
+                <span class="font-mono text-data-mono text-tertiary">@(_selectedDuration?.BasePrice.ToString("N2") ?? "0.00") ر.س</span>
+            </div>
+        </div>
+
+        <div class="mt-auto space-y-space-sm">
+            <button class="w-full h-11 rounded-lg bg-primary-container text-on-primary-container font-semibold text-body-lg flex items-center justify-center gap-space-sm hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors disabled:opacity-50"
+                    disabled="@(_isSaving || _form.AssetId == 0 || _form.DurationId == 0)"
+                    @onclick="IssueTicket">
+                @if (_isSaving)
+                {
+                    <span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+                    <span>جاري الإصدار...</span>
+                }
+                else
+                {
+                    <span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+                    <span>إصدار التذكرة</span>
+                }
+            </button>
+            <button class="w-full h-9 rounded-lg border border-outline-variant/40 text-on-surface-variant text-body-md hover:bg-surface-container-high transition-colors"
+                    @onclick='() => Nav.NavigateTo("/tickets")'>
+                إلغاء
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool _isSaving = false;
+    private string _errorMessage = "";
+    private string _successMessage = "";
+
+    // Lookup data
+    private List<AssetLookup>    _assets    = [];
+    private List<DurationLookup> _durations = [];
+    private List<DriverLookup>   _drivers   = [];
+
+    private DurationLookup? _selectedDuration => _durations.FirstOrDefault(d => d.Id == _form.DurationId);
+
+    private readonly TicketForm _form = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load assets
+        var assetsResult = await Api.GetAsync<AssetPageResponse>("/api/v1/assets?pageSize=100&status=1");
+        if (assetsResult.IsSuccess && assetsResult.Value is not null)
+            _assets = assetsResult.Value.Items.Select(a => new AssetLookup(a.Id, a.Name, a.AssetTypeNameAr)).ToList();
+
+        // Load durations
+        var durResult = await Api.GetAsync<List<DurationLookup>>("/api/v1/durations?pageSize=100");
+        if (durResult.IsSuccess && durResult.Value is not null)
+            _durations = durResult.Value;
+
+        // Load drivers
+        var drvResult = await Api.GetAsync<DriverPageResponse>("/api/v1/drivers?pageSize=100&isActive=true");
+        if (drvResult.IsSuccess && drvResult.Value is not null)
+            _drivers = drvResult.Value.Items.Select(d => new DriverLookup(d.Id, d.FullName)).ToList();
+    }
+
+    private async Task IssueTicket()
+    {
+        _isSaving = true;
+        _errorMessage = "";
+        _successMessage = "";
+
+        var request = new Marsa.Client.Features.Tickets.Models.CreateTicketRequest(
+            AssetId:              _form.AssetId,
+            DurationId:           _form.DurationId,
+            DriverId:             _form.DriverIdRaw > 0 ? _form.DriverIdRaw : null,
+            CustomerId:           _form.CustomerIdRaw > 0 ? _form.CustomerIdRaw : null,
+            BookingId:            null,
+            TaxRateId:            null,
+            DiscountProgramId:    null,
+            StartAt:              _form.StartAt == default ? null : _form.StartAt,
+            Notes:                string.IsNullOrWhiteSpace(_form.Notes) ? null : _form.Notes,
+            CompanionCustomerIds: null,
+            ServiceLines:         null);
+
+        var result = await TicketsService.CreateAsync(request);
+        if (result.IsSuccess && result.Value is not null)
+        {
+            _successMessage = $"تم إصدار التذكرة #{result.Value.TicketNo} بنجاح.";
+            await Task.Delay(1200);
+            Nav.NavigateTo($"/tickets/{result.Value.Id}");
+        }
+        else
+        {
+            _errorMessage = result.Error?.Message ?? "فشل إصدار التذكرة.";
+        }
+        _isSaving = false;
+    }
+
+    // DTO helpers
+    private sealed class TicketForm
+    {
+        public int      AssetId      { get; set; }
+        public int      DurationId   { get; set; }
+        public int      CustomerIdRaw { get; set; }
+        public int      DriverIdRaw  { get; set; }
+        public DateTime StartAt      { get; set; }
+        public string   Notes        { get; set; } = "";
+    }
+
+    private sealed record AssetLookup(int Id, string Name, string AssetTypeNameAr);
+    private sealed record DurationLookup(int Id, string NameAr, int Minutes, decimal BasePrice);
+    private sealed record DriverLookup(int Id, string FullName);
+
+    // Response helpers
+    private sealed record AssetItem(int Id, string Name, string AssetTypeNameAr);
+    private sealed record AssetPageResponse(List<AssetItem> Items, int Total);
+    private sealed record DriverItem(int Id, string FullName);
+    private sealed record DriverPageResponse(List<DriverItem> Items, int Total);
+}

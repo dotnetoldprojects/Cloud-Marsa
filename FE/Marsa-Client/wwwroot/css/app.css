@@ -1,0 +1,74 @@
+/* =============================================
+   Marsa Client — Global Styles
+   Maritime Obsidian Design System
+   ============================================= */
+
+@layer base {
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overscroll-behavior: none;
+    }
+
+    /* Hide scrollbars — density-first desktop app */
+    ::-webkit-scrollbar { display: none; }
+    * { scrollbar-width: none; }
+
+    /* Arabic font override */
+    :lang(ar), [dir="rtl"] {
+        font-family: 'Cairo', 'Inter', sans-serif;
+    }
+}
+
+/* Material Symbols size helper */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+}
+
+/* Active nav item glow */
+.nav-active {
+    background: rgb(11 92 142);
+    color: rgb(166 211 255);
+    font-weight: 600;
+    border-radius: 0.25rem;
+    box-shadow: inset 0 0 12px rgba(78,217,220,0.15);
+}
+
+/* Glass card */
+.glass-card {
+    background: rgba(15 33 50 / 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(100 116 139 / 0.20);
+}
+
+/* Status dot pulse */
+.status-live {
+    animation: pulse-live 2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+@keyframes pulse-live {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+/* Table row hover */
+.tbl-row:hover {
+    background: rgba(14 140 140 / 0.10);
+    transition: background 150ms ease;
+}
+.tbl-row:hover td:first-child {
+    border-right: 2px solid #4ed9dc;
+}
+
+/* Focus ring */
+*:focus-visible {
+    outline: 2px solid #4ed9dc;
+    outline-offset: 2px;
+}
+
+/* Blazor error UI */
+#blazor-error-ui { display: none; }
+#blazor-error-ui.shown { display: block; }

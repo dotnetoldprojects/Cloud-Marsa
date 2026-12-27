@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface":"#021425","on-tertiary-fixed":"#002020","on-error-container":"#ffdad6","on-surface":"#d2e4fc","on-tertiary-container":"#58e1e4","outline":"#8b919a","primary":"#96ccff","on-secondary-container":"#002f2f","background":"#021425","primary-fixed-dim":"#96ccff","on-tertiary-fixed-variant":"#004f51","tertiary-container":"#006264","surface-bright":"#293b4d","primary-fixed":"#cee5ff","tertiary-fixed-dim":"#4ed9dc","error-container":"#93000a","on-primary-fixed":"#001d32","error":"#ffb4ab","surface-container-highest":"#253648","outline-variant":"#41474f","surface-container-low":"#0a1d2e","surface-tint":"#96ccff","surface-container":"#0f2132","inverse-surface":"#d2e4fc","surface-dim":"#021425","primary-container":"#0b5c8e","surface-variant":"#253648","surface-container-lowest":"#000f1f","on-secondary-fixed":"#002020","secondary-container":"#329f9f","tertiary":"#4ed9dc","surface-container-high":"#1a2b3d","inverse-primary":"#196395","on-background":"#d2e4fc","on-tertiary":"#003738","secondary":"#71d6d6","inverse-on-surface":"#203244","on-primary":"#003353","tertiary-fixed":"#70f6f9","secondary-fixed":"#8ef3f2","on-primary-container":"#a6d3ff","secondary-fixed-dim":"#71d6d6","on-error":"#690005","on-secondary":"#003737","on-secondary-fixed-variant":"#004f50","on-surface-variant":"#c1c7d0","on-primary-fixed-variant":"#004a75"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-sm":"0.5rem","space-md":"0.75rem","space-lg":"1.25rem","gutter":"1rem","margin":"1.25rem","space-xl":"2rem","space-xs":"0.25rem"},"fontFamily":{"data-mono-lg":["JetBrains Mono"],"label-md":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"display-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"display-lg":["Inter"],"label-sm":["Inter"],"data-mono":["JetBrains Mono"],"headline-sm":["Inter"]},"fontSize":{"data-mono-lg":["18px",{"lineHeight":"24px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["15px",{"lineHeight":"22px","fontWeight":"400"}],"display-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"data-mono":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md select-none"><div class="fixed top-0 inset-x-0 h-8 bg-surface-container-lowest flex items-center justify-between px-space-md z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button aria-label="Close" class="w-3 h-3 rounded-full bg-error hover:opacity-80 transition-opacity" type="button"></button><button aria-label="Minimize" class="w-3 h-3 rounded-full bg-secondary hover:opacity-80 transition-opacity" type="button"></button><button aria-label="Maximize" class="w-3 h-3 rounded-full bg-tertiary hover:opacity-80 transition-opacity" type="button"></button></div><span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide flex items-center gap-space-xs"><span class="material-symbols-outlined text-[14px] text-tertiary">anchor</span>Marsa Al-Lu'lu'ah | نظام إدارة مرسى اللؤلؤة (Tauri Desktop)</span></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-low"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span><span class="font-data-mono text-data-mono text-tertiary">API CONNECTED: LIVE</span></div><div class="flex items-center gap-space-xs font-label-sm text-label-sm"><button class="px-space-xs py-0.5 text-tertiary font-bold hover:text-on-surface transition-colors" type="button">AR</button><span class="text-outline-variant">|</span><button class="px-space-xs py-0.5 text-on-surface-variant hover:text-on-surface transition-colors" type="button">EN</button></div></div></div><header class="fixed top-8 inset-x-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-margin shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><img alt="Marsa Al-Lu'lu'ah Maritime Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UbzS0mpMqQCmKeBmfGyqAqmpCRAVlRZwyiFLyG-MrOYlOgDd6vSwR_L483_JokiHGhoOW4lE2_HF-6jNf_VzG4IQ6lakjxaqjMnNBx8i2yETX2Nv6A6EXXKhIdUHSax7bEAtKgRbT_2dWw-76gmoQb7XrsmROudH5ndUeGMXx50E0XI3NZ3e3KN_3r29dRwmN6tQhXghmXRc_1rBA0lTkxEKE4qG4GtSzl3xJ6_lQFT4oss0Qq6_UTY2s"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">مرسى اللؤلؤة</span><span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Marsa Meditsea Marina</span></div></div><div class="flex items-center gap-space-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute right-space-sm text-outline-variant text-[18px] pointer-events-none">search</span><input class="w-72 h-8.5 pr-8 pl-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-tertiary" placeholder="بحث سريع بالمركب، التذكرة، العميل..." type="text"/></div><button class="h-8.5 px-space-md rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>+ حجز جديد</span></button><button class="relative p-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary ring-2 ring-surface"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4eMmCsyUpSku2fBybN1iIZ_BbbS89jh_MdYTypJI4wR2DZ4pD3Sx8n-8FjjnZIOwpUxCrbaCq8Ffa4sKRWVKs19jACybUQJe6n5e5SZkzxPmkMTNdBnD_oYiFUdBUz_6cS1qadb9ajgqIUcE1IOrulf5pGQhPa_BDgqyvGNcn1UOVrVRvYUIJ_cmv00MzrTxGdldLKn6y6krBTDLKGFzC7cztb2z2PYwZeSqalZ5Voh7zDljX9qCccw"/><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-tertiary ring-1 ring-surface"></span></div><div class="hidden lg:flex flex-col"><span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">كابتن عادل الريس</span><span class="font-label-sm text-label-sm text-on-surface-variant">مدير العمليات البحرية</span></div></div></div></header><aside class="fixed right-0 top-24 bottom-7 w-64 bg-surface-container-lowest z-30 flex flex-col py-space-md"><div class="px-space-md mb-space-sm text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">بوابة العمليات البحرية</div><nav class="flex-1 px-space-sm space-y-1 overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[inset_0_0_12px_rgba(46,196,199,0.15)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span class="font-body-md text-body-md">لوحة التحكم</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tickets" href="#"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span class="font-body-md text-body-md">التذاكر والإصدار</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="fleet-and-vessels" href="#"><span class="material-symbols-outlined text-[20px]">directions_boat</span><span class="font-body-md text-body-md">الأسطول والزوارق</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="bookings-and-reservations" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-body-md text-body-md">الحجوزات والرحلات</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">groups</span><span class="font-body-md text-body-md">سجل العملاء</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="payments-and-invoices" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body-md text-body-md">المدفوعات والفواتير</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reports-and-analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span class="font-body-md text-body-md">التقارير والإحصائيات</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="users-and-permissions" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-body-md text-body-md">المستخدمين والصلاحيات</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="online-booking-portal" href="#"><span class="material-symbols-outlined text-[20px]">public</span><span class="font-body-md text-body-md">بوابة الحجز العام</span></a></nav><div class="px-space-md pt-space-sm"><div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">إشغال الأرصفة</span><span class="font-data-mono text-data-mono text-tertiary">78%</span></div></div></aside><div class="pr-64 min-h-screen flex flex-col justify-between"><main class="relative pt-24 pb-12 w-full px-margin bg-surface"><div class="flex flex-col w-full space-y-space-lg text-on-surface">
+<!-- Operational Context Header Ribbon -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-lg shadow-md relative overflow-hidden">
+<div class="absolute -top-12 -left-12 w-96 h-96 bg-tertiary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md relative z-10">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-data-mono text-label-sm uppercase tracking-wider">MARSA SLIP REGISTRY v4.8</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">الرصيف الملكي والأرصفة التجارية A/B/C/D</span>
+</div>
+<h1 class="font-display-md text-display-md text-on-surface font-semibold tracking-tight">إدارة ملاك القوارب وعقود الرسو والتشغيل</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">منظومة المتابعة البحرية المتكاملة لملكية اليخوت، ربط تصاريح حرس الحدود، توثيق عقود المراسي، وحساب عوائد التأجير الاستثماري المشترك.</p>
+</div>
+<div class="flex items-center flex-wrap gap-space-sm self-stretch lg:self-auto">
+<button class="h-9 px-space-md rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">download</span>
+<span>تصدير كشف الملاك (CSV)</span>
+</button>
+<button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors flex items-center gap-space-xs shadow-sm" onclick="document.getElementById('modal-new-contract').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">note_add</span>
+<span>+ توثيق عقد رسو جديد</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Top Metrics KPI Deck (Bento Layout) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1: Total Owners -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">إجمالي الملاك المسجلين</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg font-bold text-on-surface font-data-mono">148</span>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-container/30 px-space-xs py-0.5 rounded flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +9 هذا الربع
+        </span>
+</div>
+<div class="mt-space-md flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<span>34 ملاك VIP</span>
+<span class="text-outline-variant">•</span>
+<span>18 شركات استثمار</span>
+<span class="text-outline-variant">•</span>
+<span>96 أفراد</span>
+</div>
+</div>
+<!-- KPI 2: Active Contracts -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">عقود الرسو الفعالة</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">anchor</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg font-bold text-on-surface font-data-mono">132</span>
+<span class="font-label-sm text-label-sm text-secondary font-data-mono">نسبة الإشغال 89.2%</span>
+</div>
+<div class="mt-space-md flex items-center gap-space-xs w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 74%"></div>
+<div class="bg-secondary h-full rounded-full" style="width: 15.2%"></div>
+</div>
+<div class="mt-space-xs flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>سنوي: 110</span>
+<span>موسمي: 22</span>
+</div>
+</div>
+<!-- KPI 3: Expiring & Critical Alerts -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">تنبيهات التجديد والانتهاء</span>
+<div class="w-8 h-8 rounded-lg bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">notification_important</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-display-lg text-display-lg font-bold text-error font-data-mono">14</span>
+<span class="font-label-md text-label-md text-on-surface-variant">عقد مطلوب إشعاره</span>
+</div>
+<span class="font-data-mono text-label-sm text-error bg-error-container/30 px-space-xs py-0.5 rounded">خلال 30 يوم</span>
+</div>
+<div class="mt-space-md flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface-variant">4 عقود منتهية الرسوم</span>
+<button class="text-tertiary hover:underline font-label-sm text-label-sm" type="button">استعراض القائمة</button>
+</div>
+</div>
+<!-- KPI 4: Charter Revenue Share -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">مستحقات برنامج التشغيل التجاري</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg font-bold text-tertiary font-data-mono">482,650</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ر.س (شهري)</span>
+</div>
+<div class="mt-space-md flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>26 يخت مفوض للتأجير</span>
+<span class="text-tertiary font-data-mono">184 رحلة مسجلة</span>
+</div>
+</div>
+</section>
+<!-- Interactive Directory Filter & Search Toolbar -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+<div class="flex flex-1 items-center flex-wrap gap-space-sm">
+<div class="relative min-w-[280px] flex-1">
+<span class="material-symbols-outlined absolute right-space-sm top-2.5 text-outline-variant text-[18px]">search</span>
+<input class="w-full h-8.5 pr-8 pl-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-tertiary" id="ownerSearchInput" placeholder="بحث باسم المالك، الهوية، اسم القارب، أو رمز الرصيف (مثل: A-04)..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold transition-colors" type="button">الكل (148)</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">ملاك كبار الشخصيات VIP</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">شركات ومؤسسات</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">قوارب التشغيل المشترك</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-auto">
+<select class="h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary">
+<option>ترتيب حسب: رقم الرصيف (تصاعدي)</option>
+<option>ترتيب حسب: تاريخ انتهاء العقد</option>
+<option>ترتيب حسب: أعلى رصيد مالي</option>
+<option>ترتيب حسب: الاسم الأبجدي</option>
+</select>
+<button class="h-8.5 w-8.5 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</section>
+<!-- Split View: Boat Owners Spotlight Cards & Interactive Roster -->
+<section class="grid grid-cols-1 xl:grid-cols-3 gap-space-lg">
+<!-- Owner Spotlight 1 (VIP Marine Royalty) -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col justify-between relative group hover:shadow-xl transition-shadow">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high overflow-hidden shadow-sm flex items-center justify-center relative">
+<img class="w-full h-full object-cover" data-alt="Sophisticated portrait photograph of a Saudi maritime business investor and luxury yacht owner dressed in modern maritime navy blazer, warm ambient lighting, highly detailed professional headshot with subtle oceanic blue rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwzzv4Es_cWA47NHX-1AEbLoum8PAL6RoG93JF28sPcHQrr1iaNcDS0utbZ2IRoly8iRqfbStfWV_pwIQA6hwnKthZ9xe37RVdTNdSWPS62b5oxZCOrlBzpJPQ_IT0ZvmM7NcOY9O7GmW02NMdQyGB8ADHXGeomdFz_qny86hlBy82gIvXY8CzZU5BJICISvaRyDGjKnCXhTpzvezd9S2WO8RY8Oj0Xre4H6Rfr-FBUXzAZEnVBUMj7g"/>
+<span class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-tertiary"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">الشيخ ناصر عبد العزيز الراجحي</h2>
+<span class="material-symbols-outlined text-tertiary text-[18px]" title="مالك موثق">verified</span>
+</div>
+<span class="font-data-mono text-label-sm text-tertiary bg-tertiary-container/20 px-space-xs py-0.5 rounded">عضوية ذهبية VIP #MED-882</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-tertiary font-data-mono text-label-sm font-semibold">رصيف A-01</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm py-space-sm bg-surface-container-low rounded-lg px-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">اليخت الرئيسي المسجل</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">sailing</span> عروس البحر IV (85 قدم)
+            </span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">حرس الحدود (مجاور)</span>
+<span class="font-data-mono text-body-sm text-on-surface mt-0.5 block">KSA-CG-88392-R</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">رقم الجوال</span>
+<span class="font-data-mono text-body-sm text-on-surface dir-ltr text-right mt-0.5 block">+966 50 441 9821</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الوضعية المالية</span>
+<span class="font-data-mono text-body-sm text-tertiary font-semibold mt-0.5 block">+64,200 ر.س (دائن)</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>صلاحية العقد السنوي (باقي 245 يوم)</span>
+<span class="font-data-mono text-tertiary">ينتهي 15 ديسمبر 2025</span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span> خدمات VIP مفعّلة (طاقة + تموين)
+        </span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container text-label-sm font-semibold transition-colors" type="button">
+          الملف الشامل
+        </button>
+</div>
+</div>
+<!-- Owner Spotlight 2 (Commercial Charter Entity) -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col justify-between relative group hover:shadow-xl transition-shadow">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high overflow-hidden shadow-sm flex items-center justify-center relative">
+<img class="w-full h-full object-cover" data-alt="Corporate logo emblem of Saudi marine leisure and luxury yacht charter company rendered in cyan neon and dark navy ocean background, sharp metallic finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJAE5zuy-nj1VCdG-yO9qjcN7eYTDv0k4W6XAxW3FM-DQmUEo1jezuYrcUFGbqb7Zgo-J7dcCWTV4qW4lcMJb5il2oe7boRqdlBK8in3qZSzQNaLstZkHCd8t4n34KDnDVH16-QfgFaCbKO4e7A55smVQcgd7gUAy9fHSeiAigG8wKpAirmwyDkpLf3wcLR2q2CMR9wMGSkmbkvHjuhuPBxdW2EGYjzNI2VVJks5BGgO4pjodfNEPkGw"/>
+<span class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-secondary"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">شركة أمواج البحر الأحمر للسياحة</h2>
+</div>
+<span class="font-data-mono text-label-sm text-secondary bg-surface-container-high px-space-xs py-0.5 rounded">سجل تجاري #4030291044</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-secondary font-data-mono text-label-sm font-semibold">أرصفة B-08, B-09</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm py-space-sm bg-surface-container-low rounded-lg px-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الأسطول التابع بالمرسى</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">directions_boat</span> 3 يخوت سياحية (Catamaran)
+            </span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">برنامج التشغيل</span>
+<span class="font-data-mono text-body-sm text-tertiary mt-0.5 block">مفوض بالكامل (75/25%)</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">مسؤول العمليات</span>
+<span class="font-body-sm text-body-sm text-on-surface mt-0.5 block">م. فراس الشلهوب</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">حساب العوائد المستحقة</span>
+<span class="font-data-mono text-body-sm text-tertiary font-semibold mt-0.5 block">+118,500 ر.س</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>صلاحية العقد السنوي (باقي 18 يوم)</span>
+<span class="font-data-mono text-error font-semibold">ينتهي 04 مايو 2025</span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 95%"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> مستحق إشعار تجديد فوري
+        </span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container text-label-sm font-semibold transition-colors" type="button">
+          الملف الشامل
+        </button>
+</div>
+</div>
+<!-- Owner Spotlight 3 (Private Sports Fisher) -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col justify-between relative group hover:shadow-xl transition-shadow">
+<div class="space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high overflow-hidden shadow-sm flex items-center justify-center relative">
+<img class="w-full h-full object-cover" data-alt="Portrait of an enthusiastic marine sport fisherman in coastal sunglasses and sailing cap standing on a private deck at sunset with oceanic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDie3jb_9Ks33SuDZxv6QfK5yikLGleAn-fGWAtsrkAjC3jMRk_Jo4SADfPuZHWC1icLLZWtpiWG9AXhWvV0mdAAhHH2Xv3Cp1-bJ19XK5FPYGR8Yir7iU6QcquKKVA_q3wE1SIFuhIqGcGL9gV4dE6D5gkxIZC4UaZ0Kn4AlqV969L3_Btsk_-1Q8Lm3q6lwwptGJSQfmqAIGHaeRl479lOdZip3ok4WqUI7xRfky5dXhkvU8SguorUw"/>
+<span class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-primary"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">د. طارق محمود الغامدي</h2>
+</div>
+<span class="font-data-mono text-label-sm text-primary bg-primary-container/20 px-space-xs py-0.5 rounded">عضوية سنوية #MED-419</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-primary font-data-mono text-label-sm font-semibold">رصيف C-14</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm py-space-sm bg-surface-container-low rounded-lg px-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الزورق المسجل</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span> الصقر السريع (Boston Whaler 38)
+            </span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">حرس الحدود</span>
+<span class="font-data-mono text-body-sm text-on-surface mt-0.5 block">KSA-CG-44120-J</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الاستخدام</span>
+<span class="font-body-sm text-body-sm text-on-surface mt-0.5 block">خاص (نزهة وصيد)</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">الرصيد المالي الحالي</span>
+<span class="font-data-mono text-body-sm text-on-surface-variant mt-0.5 block">0.00 ر.س (مسدد)</span>
+</div>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>صلاحية العقد السنوي (باقي 140 يوم)</span>
+<span class="font-data-mono text-on-surface">ينتهي 01 سبتمبر 2025</span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span> صيانة كهربائية دورية
+        </span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-primary-container hover:text-on-primary-container text-label-sm font-semibold transition-colors" type="button">
+          الملف الشامل
+        </button>
+</div>
+</div>
+</section>
+<!-- Section 3: Master Mooring & Slip Contracts Ledger -->
+<section class="bg-surface-container rounded-xl shadow-md overflow-hidden">
+<div class="p-space-lg bg-surface-container-high/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[22px]">description</span>
+<h2 class="font-headline-lg text-headline-lg font-semibold text-on-surface">سجل عقود الرسو والخدمات البحرية (Mooring &amp; Slip Contracts)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">سجل العقود الموثقة للأرصفة البحرية مع الربط الشبكي للأحمال الكهربائية ومضخات المياه والتراخيص الرسمية.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8.5 px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> فرز العقود
+        </button>
+<button class="h-8.5 px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span> طباعة الكشف
+        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-right font-body-sm text-body-sm">
+<thead class="bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="py-space-md px-space-md">رقم العقد</th>
+<th class="py-space-md px-space-md">المالك / المنشأة</th>
+<th class="py-space-md px-space-md">القارب والنوع</th>
+<th class="py-space-md px-space-md">الرصيف (Slip)</th>
+<th class="py-space-md px-space-md">الفترة الزمنية</th>
+<th class="py-space-md px-space-md">الرسوم السنوية</th>
+<th class="py-space-md px-space-md">حالة السداد</th>
+<th class="py-space-md px-space-md">الخدمات الساحلية المتضمنة</th>
+<th class="py-space-md px-space-md text-center">إجراءات سريعة</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-surface-container/30 group">
+<td class="py-space-md px-space-md font-data-mono text-tertiary font-semibold">CNT-2024-0089</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-md font-semibold text-on-surface">الشيخ ناصر عبد العزيز الراجحي</div>
+<span class="font-data-mono text-label-sm text-on-surface-variant">الهوية: 1049281920</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-body-md text-body-md text-on-surface">عروس البحر IV</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">يخت فخم (85 قدم) / محرك مزدوج</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded bg-tertiary-container/30 text-tertiary font-data-mono font-semibold">A-01 (رصيف VIP)</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-data-mono text-body-sm text-on-surface">15-12-2024 إلى 15-12-2025</div>
+<span class="font-label-sm text-label-sm text-tertiary">ساري (باقي 245 يوم)</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono font-semibold text-on-surface">120,000 ر.س</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> مسدد بالكامل
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm" title="كهرباء 63A 3-Phase">طاقة 380V</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm" title="توصيلة مياه محلاة">مياه عذبة</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm" title="أمن ومراقبة 24/7">حراسة</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm" title="غسيل دوري أسبوعي">غسيل VIP</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center justify-center gap-space-xs">
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="طباعة العقد المعتمد" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-tertiary hover:text-on-surface" title="تجديد العقد" type="button">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="التفاصيل وتحديث الخدمات" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-surface-container-low/20 group">
+<td class="py-space-md px-space-md font-data-mono text-tertiary font-semibold">CNT-2024-0042</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-md font-semibold text-on-surface">شركة أمواج البحر الأحمر للسياحة</div>
+<span class="font-data-mono text-label-sm text-on-surface-variant">س.ت: 4030291044</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-body-md text-body-md text-on-surface">أمواج الخليج (كاتاماران 62)</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">زورق ركاب سياحي / 45 راكب</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded bg-secondary-container/30 text-secondary font-data-mono font-semibold">B-08 (تجاري)</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-data-mono text-body-sm text-on-surface">04-05-2024 إلى 04-05-2025</div>
+<span class="font-label-sm text-label-sm text-error font-semibold">قارب على الانتهاء (18 يوم)</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono font-semibold text-on-surface">95,000 ر.س</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> تجديد مطلوب
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">طاقة 32A</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">مياه عذبة</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">تفريغ صهاريج</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center justify-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container text-label-sm font-semibold flex items-center gap-1" title="إرسال إشعار سداد وتجديد" type="button">
+<span class="material-symbols-outlined text-[14px]">send</span> إشعار تجديد
+                </button>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="طباعة العقد المعتمد" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-surface-container/30 group">
+<td class="py-space-md px-space-md font-data-mono text-tertiary font-semibold">CNT-2024-0112</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-md font-semibold text-on-surface">سعادة السفير عبد الله بن سلمان الفالح</div>
+<span class="font-data-mono text-label-sm text-on-surface-variant">الهوية: 1018892019</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-body-md text-body-md text-on-surface">المجد الأزرق (Azimut 60)</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">يخت كروزينج إيطالي</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded bg-tertiary-container/30 text-tertiary font-data-mono font-semibold">A-06 (رصيف VIP)</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-data-mono text-body-sm text-on-surface">01-02-2025 إلى 31-01-2026</div>
+<span class="font-label-sm text-label-sm text-tertiary">ساري (باقي 292 يوم)</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono font-semibold text-on-surface">88,000 ر.س</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> مسدد بالكامل
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">طاقة 380V</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">مياه عذبة</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">مراقبة كاميرات</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center justify-center gap-space-xs">
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="طباعة العقد المعتمد" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-tertiary hover:text-on-surface" title="تجديد العقد" type="button">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="التفاصيل وتحديث الخدمات" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors bg-surface-container-low/20 group">
+<td class="py-space-md px-space-md font-data-mono text-tertiary font-semibold">CNT-2024-0130</td>
+<td class="py-space-md px-space-md">
+<div class="font-label-md text-label-md font-semibold text-on-surface">الكابتن عمر هشام التميمي</div>
+<span class="font-data-mono text-label-sm text-on-surface-variant">الهوية: 1092841029</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-body-md text-body-md text-on-surface">سفير الدانات (Silvercraft 36)</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">طراد صيد سريع ومفتوح</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-data-mono font-semibold">C-22 (أفراد)</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="font-data-mono text-body-sm text-on-surface">10-10-2024 إلى 09-10-2025</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ساري (باقي 178 يوم)</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono font-semibold text-on-surface">42,000 ر.س</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> دفعة ثانية مستحقة
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">طاقة 16A</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface text-label-sm">مياه عذبة</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center justify-center gap-space-xs">
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="طباعة العقد المعتمد" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-secondary hover:text-on-surface" title="إشعار سداد قسط" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" title="خيارات" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Meta & Pagination -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<div>
+<span>عرض 1 إلى 4 من أصل 132 عقد رسو مسجل</span>
+</div>
+<div class="flex items-center gap-space-xs font-data-mono">
+<button class="w-7 h-7 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high" type="button">«</button>
+<button class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold" type="button">1</button>
+<button class="w-7 h-7 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high" type="button">2</button>
+<button class="w-7 h-7 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high" type="button">3</button>
+<span class="px-1">...</span>
+<button class="w-7 h-7 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high" type="button">14</button>
+<button class="w-7 h-7 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high" type="button">»</button>
+</div>
+</div>
+</section>
+<!-- Section 4: Yacht Charter & Revenue Share Operations -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Program Summary Card (2 Cols) -->
+<div class="lg:col-span-2 bg-surface-container rounded-xl p-space-lg shadow-md space-y-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">برنامج التفويض وتشغيل قوارب الملاك (Charter Fleet Management)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">عقود تشغيل اليخوت الخاصة في الرحلات السياحية وتوزيع الأرباح الصافية بنظام الحصة المتفق عليها.</p>
+</div>
+</div>
+<button class="h-8.5 px-space-md rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-tertiary font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+<span>صرف المستحقات الجماعية</span>
+</button>
+</div>
+<!-- Live Charter Vessels Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs">
+<!-- Vessel 1 In Charter -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-body-lg font-semibold text-on-surface">أمواج الخليج (Catamaran 62)</span>
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping" title="مبحر الآن"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">المالك: شركة أمواج البحر الأحمر للسياحة</span>
+</div>
+<span class="font-data-mono text-label-sm text-tertiary bg-tertiary-container/30 px-space-xs py-0.5 rounded">حصة المالك: 75%</span>
+</div>
+<div class="my-space-md grid grid-cols-3 gap-space-xs text-center py-space-xs bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">رحلات الشهر</span>
+<span class="font-data-mono text-headline-sm font-bold text-on-surface">28</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">إجمالي الدخل</span>
+<span class="font-data-mono text-headline-sm font-bold text-primary">158,000</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">صافي المالك</span>
+<span class="font-data-mono text-headline-sm font-bold text-tertiary">118,500</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">directions_boat</span> في رحلة عائلية (ينتهي 18:30)
+            </span>
+<button class="h-7.5 px-space-md rounded bg-primary-container text-on-primary-container text-label-sm font-semibold hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors flex items-center gap-1" onclick="alert('تم تجهيز حوالة أرباح بقيمة 118,500 ر.س إلى الحساب البنكي المعتمد')" type="button">
+<span class="material-symbols-outlined text-[14px]">send_money</span> تحويل الأرباح
+            </button>
+</div>
+</div>
+<!-- Vessel 2 In Charter -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-body-lg font-semibold text-on-surface">لؤلؤة الشمال (Majesty 48)</span>
+<span class="w-2 h-2 rounded-full bg-secondary" title="جاهز للرسو"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">المالك: م. خالد بن نايف السبيعي</span>
+</div>
+<span class="font-data-mono text-label-sm text-secondary bg-surface-container-high px-space-xs py-0.5 rounded">حصة المالك: 70%</span>
+</div>
+<div class="my-space-md grid grid-cols-3 gap-space-xs text-center py-space-xs bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">رحلات الشهر</span>
+<span class="font-data-mono text-headline-sm font-bold text-on-surface">19</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">إجمالي الدخل</span>
+<span class="font-data-mono text-headline-sm font-bold text-primary">94,000</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">صافي المالك</span>
+<span class="font-data-mono text-headline-sm font-bold text-tertiary">65,800</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-data-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check</span> جاهز في رصيف B-03
+            </span>
+<button class="h-7.5 px-space-md rounded bg-primary-container text-on-primary-container text-label-sm font-semibold hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors flex items-center gap-1" onclick="alert('تم تجهيز حوالة أرباح بقيمة 65,800 ر.س إلى الحساب البنكي المعتمد')" type="button">
+<span class="material-symbols-outlined text-[14px]">send_money</span> تحويل الأرباح
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Marina Berth Allocation Mini-Map Widget -->
+<div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">grid_view</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">توزيع الأرصفة البحرية</h3>
+</div>
+<span class="font-data-mono text-label-sm text-tertiary bg-tertiary-container/20 px-space-xs py-0.5 rounded">رصيف A (VIP)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">نظرة سريعة على إشغال وتوزيع يخوت الملاك على أرصفة المرسى الملكي.</p>
+<!-- Dynamic Visual Slip Grid -->
+<div class="grid grid-cols-4 gap-space-xs mt-space-md">
+<!-- A1 -->
+<div class="p-space-xs rounded bg-tertiary-container/40 text-center cursor-pointer hover:bg-tertiary-container/60 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-tertiary block">A-01</span>
+<span class="font-label-sm text-[10px] text-on-surface block truncate">الراجحي</span>
+</div>
+<!-- A2 -->
+<div class="p-space-xs rounded bg-surface-container-high text-center cursor-pointer hover:bg-surface-container-highest transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-on-surface block">A-02</span>
+<span class="font-label-sm text-[10px] text-tertiary block truncate">شاغر</span>
+</div>
+<!-- A3 -->
+<div class="p-space-xs rounded bg-tertiary-container/40 text-center cursor-pointer hover:bg-tertiary-container/60 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-tertiary block">A-03</span>
+<span class="font-label-sm text-[10px] text-on-surface block truncate">بن سلطان</span>
+</div>
+<!-- A4 -->
+<div class="p-space-xs rounded bg-error-container/30 text-center cursor-pointer hover:bg-error-container/50 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-error block">A-04</span>
+<span class="font-label-sm text-[10px] text-error block truncate">صيانة رصيف</span>
+</div>
+<!-- A5 -->
+<div class="p-space-xs rounded bg-tertiary-container/40 text-center cursor-pointer hover:bg-tertiary-container/60 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-tertiary block">A-05</span>
+<span class="font-label-sm text-[10px] text-on-surface block truncate">الغنيم</span>
+</div>
+<!-- A6 -->
+<div class="p-space-xs rounded bg-tertiary-container/40 text-center cursor-pointer hover:bg-tertiary-container/60 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-tertiary block">A-06</span>
+<span class="font-label-sm text-[10px] text-on-surface block truncate">الفالح</span>
+</div>
+<!-- A7 -->
+<div class="p-space-xs rounded bg-surface-container-high text-center cursor-pointer hover:bg-surface-container-highest transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-on-surface block">A-07</span>
+<span class="font-label-sm text-[10px] text-tertiary block truncate">شاغر</span>
+</div>
+<!-- A8 -->
+<div class="p-space-xs rounded bg-tertiary-container/40 text-center cursor-pointer hover:bg-tertiary-container/60 transition-colors">
+<span class="font-data-mono text-label-sm font-bold text-tertiary block">A-08</span>
+<span class="font-label-sm text-[10px] text-on-surface block truncate">البابطين</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span>مشغول (يخت ملكي)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<span>شاغر ومتاح</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span>تحت الصيانة</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">استعراض الخريطة التفاعلية للمراسي</span>
+<button class="h-7 px-space-sm rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm hover:bg-tertiary hover:text-on-tertiary transition-colors" type="button">
+          فتح المخطط
+        </button>
+</div>
+</div>
+</section>
+<!-- Modal Component: Create New Mooring Contract (Hidden by default, triggered by buttons) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-space-md bg-surface-container-lowest/80 backdrop-blur-sm" id="modal-new-contract">
+<div class="bg-surface-container w-full max-w-3xl rounded-xl p-space-xl shadow-2xl relative space-y-space-md max-h-[921px] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[24px]">post_add</span>
+<h2 class="font-headline-lg text-headline-lg font-semibold text-on-surface">توثيق عقد رسو وخدمات بحرية جديد</h2>
+</div>
+<button class="p-1 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('modal-new-contract').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-space-md" onsubmit="event.preventDefault(); alert('تم توثيق العقد بنجاح وإرسال نسخة مصدقة عبر منصة مرسى اللؤلؤة'); document.getElementById('modal-new-contract').classList.add('hidden');">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Owner Selection -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">اختيار المالك أو المنشأة</label>
+<select class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary">
+<option>الشيخ ناصر عبد العزيز الراجحي (#MED-882)</option>
+<option>شركة أمواج البحر الأحمر للسياحة (#4030291044)</option>
+<option>سعادة السفير عبد الله بن سلمان الفالح (#MED-602)</option>
+<option>د. طارق محمود الغامدي (#MED-419)</option>
+<option>+ إضافة مالك جديد للسجل</option>
+</select>
+</div>
+<!-- Vessel Details -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">اسم القارب / اليخت المسجل</label>
+<input class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary" placeholder="مثال: يخت المرجان الذهبي 70" required="" type="text"/>
+</div>
+<!-- Slip Designation -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">الرصيف المخصص (Slip Designation)</label>
+<select class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary">
+<option>رصيف A-02 (يخوت حتى 90 قدم - طاقة 380V)</option>
+<option>رصيف A-07 (يخوت حتى 100 قدم - طاقة 380V)</option>
+<option>رصيف B-12 (قوارب تجارية حتى 65 قدم)</option>
+<option>رصيف C-05 (قوارب نزهة حتى 40 قدم)</option>
+</select>
+</div>
+<!-- Border Guard Clearance -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">رقم ترخيص / تصريح حرس الحدود</label>
+<input class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary" placeholder="مثال: KSA-CG-99201-R" required="" type="text"/>
+</div>
+<!-- Contract Dates -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">تاريخ بداية العقد</label>
+<input class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary" type="date" value="2025-05-01"/>
+</div>
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">تاريخ انتهاء العقد</label>
+<input class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary" type="date" value="2026-04-30"/>
+</div>
+<!-- Annual Fee -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">قيمة الرسوم السنوية (ر.س)</label>
+<input class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary" type="number" value="75000"/>
+</div>
+<!-- Payment Schedule -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface">طريقة وجدولة السداد</label>
+<select class="w-full h-8.5 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-tertiary">
+<option>دفعة واحدة مقدمة (خصم 5%)</option>
+<option>دفعتان متساويتان (نصف سنوي)</option>
+<option>أربع دفعات (ربع سنوي)</option>
+</select>
+</div>
+</div>
+<!-- Shore Services Inclusions -->
+<div class="space-y-space-xs pt-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface block">الخدمات الساحلية المتضمنة بالعقد</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<label class="flex items-center gap-space-xs p-space-xs rounded bg-surface-container-low cursor-pointer">
+<input checked="" class="rounded text-tertiary focus:ring-0" type="checkbox"/>
+<span class="font-body-sm text-body-sm">كهرباء ساحلية (Shore Power)</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-xs rounded bg-surface-container-low cursor-pointer">
+<input checked="" class="rounded text-tertiary focus:ring-0" type="checkbox"/>
+<span class="font-body-sm text-body-sm">مياه عذبة للشرب والغسيل</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-xs rounded bg-surface-container-low cursor-pointer">
+<input checked="" class="rounded text-tertiary focus:ring-0" type="checkbox"/>
+<span class="font-body-sm text-body-sm">أمن وكاميرات مراقبة 24/7</span>
+</label>
+<label class="flex items-center gap-space-xs p-space-xs rounded bg-surface-container-low cursor-pointer">
+<input class="rounded text-tertiary focus:ring-0" type="checkbox"/>
+<span class="font-body-sm text-body-sm">تفريغ صهاريج الصرف</span>
+</label>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="flex items-center justify-end gap-space-sm pt-space-md">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors" onclick="document.getElementById('modal-new-contract').classList.add('hidden')" type="button">
+            إلغاء التراجع
+          </button>
+<button class="px-space-lg py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-tertiary-container hover:text-on-tertiary-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>اعتماد وتوثيق العقد رسمياً</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    // Search Filter micro-interaction
+    const searchInput = document.getElementById('ownerSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          if (text.includes(query)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    }
+  </script>
+</div></main></div><footer class="fixed bottom-0 inset-x-0 h-7 bg-surface-container-lowest flex items-center justify-between px-space-md z-50 text-on-surface-variant font-data-mono text-data-mono shadow-[0_-1px_6px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-lg"><span class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">terminal</span>Tauri v2 Desktop Engine</span><span class="text-outline-variant">|</span><span class="flex items-center gap-space-xs text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>ASP.NET Core API (12ms)</span><span class="text-outline-variant">|</span><span class="text-secondary">الوردية الحالية: صباحية (أ)</span></div><div class="flex items-center gap-space-lg"><span class="text-on-surface">رصيد الخزينة: <span class="text-tertiary font-semibold">42,850 ر.س</span></span><span class="text-outline-variant">|</span><span class="text-on-surface-variant flex items-center gap-space-xs"><span class="material-symbols-outlined text-[14px]">schedule</span>14:45:20 AST</span></div></footer></body></html>

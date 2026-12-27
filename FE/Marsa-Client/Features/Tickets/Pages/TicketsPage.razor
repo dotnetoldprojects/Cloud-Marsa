@@ -1,0 +1,103 @@
+@page "/tickets"
+@namespace Marsa.Client.Features.Tickets.Pages
+@inject Marsa.Client.Features.Tickets.Services.TicketsService TicketsService
+@inject NavigationManager Nav
+
+<PageTitle>التذاكر والإصدار — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader
+    Title="التذاكر والإصدار"
+    Subtitle="إدارة تذاكر الرحلات والجلسات"
+    Icon="confirmation_number">
+    <Actions>
+        <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors"
+                @onclick='() => Nav.NavigateTo("/tickets/new")'>
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            تذكرة جديدة
+        </button>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-space-sm mb-space-md bg-surface-container-low p-space-md rounded-xl">
+    <select class="h-9 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary w-full sm:w-auto"
+            @onchange="OnStatusChanged">
+        <option value="">كل الحالات</option>
+        <option value="1">مصدرة</option>
+        <option value="2">جارية</option>
+        <option value="3">منتهية</option>
+        <option value="4">ملغاة</option>
+    </select>
+    <div class="hidden sm:block flex-1"></div>
+    <span class="text-label-sm text-on-surface-variant">المجموع: @_total تذكرة</span>
+</div>
+
+<!-- Table -->
+<DataTable TItem="Marsa.Client.Features.Tickets.Models.TicketDto"
+           Items="_tickets"
+           IsLoading="_loading"
+           TotalCount="_total"
+           Page="_page"
+           PageSize="20"
+           PageChanged="p => { _page = p; _ = LoadAsync(); }"
+           EmptyIcon="confirmation_number"
+           EmptyTitle="لا توجد تذاكر"
+           EmptySubtitle="أضف تذكرة جديدة للبدء">
+    <HeaderTemplate>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium w-24">رقم</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الأصل</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">العميل</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">وقت البدء</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المدة</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الإجمالي</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium w-24">إجراءات</th>
+    </HeaderTemplate>
+    <RowTemplate Context="t">
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@t.TicketNo</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface">أصل #@t.AssetId</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(t.CustomerId.HasValue ? $"عميل #{t.CustomerId}" : "—")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@t.StartAt.ToString("HH:mm dd/MM")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@t.PlannedMinutes د</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@t.InvoiceGrandTotal.ToString("N2")</td>
+        <td class="px-space-md py-space-sm"><StatusBadge Text="@StatusLabel(t.Status)" Variant="@StatusVariant(t.Status)" /></td>
+        <td class="px-space-md py-space-sm">
+            <button class="p-1 rounded-lg text-on-surface-variant hover:text-tertiary hover:bg-surface-container transition-colors"
+                    @onclick="@(() => Nav.NavigateTo($"/tickets/{t.Id}"))">
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </button>
+        </td>
+    </RowTemplate>
+</DataTable>
+
+@code {
+    private List<Marsa.Client.Features.Tickets.Models.TicketDto> _tickets = [];
+    private bool  _loading = true;
+    private int   _page    = 1;
+    private int   _total   = 0;
+    private byte? _statusFilter;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task OnStatusChanged(ChangeEventArgs e)
+    {
+        _statusFilter = string.IsNullOrEmpty(e.Value?.ToString()) ? null : byte.Parse(e.Value.ToString()!);
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        var result = await TicketsService.GetTicketsAsync(_page, 20, status: _statusFilter);
+        if (result.IsSuccess && result.Value is not null)
+        {
+            _tickets = result.Value.Items.ToList();
+            _total   = result.Value.Total;
+        }
+        _loading = false;
+    }
+
+    private static string StatusLabel(byte s) => s switch { 1 => "مصدرة", 2 => "جارية", 3 => "منتهية", 4 => "ملغاة", _ => "—" };
+    private static string StatusVariant(byte s) => s switch { 1 => "info", 2 => "active", 3 => "default", 4 => "error", _ => "default" };
+}

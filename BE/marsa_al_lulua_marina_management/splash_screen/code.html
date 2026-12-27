@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_blank" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #021425;
+        overflow: hidden;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+
+    @keyframes oceanPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes waveRing1 {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waveRing2 {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(2.05);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waveRing3 {
+      0% {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      40% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slowRotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pearlGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 25px rgba(46, 196, 199, 0.45)) drop-shadow(0 0 60px rgba(11, 92, 142, 0.5));
+      }
+      50% {
+        filter: drop-shadow(0 0 45px rgba(46, 196, 199, 0.85)) drop-shadow(0 0 95px rgba(11, 92, 142, 0.75));
+      }
+    }
+
+    @keyframes shimmerTitle {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .pulse-ocean {
+      animation: oceanPulse 6s ease-in-out infinite;
+    }
+
+    .wave-1 {
+      animation: waveRing1 5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    }
+
+    .wave-2 {
+      animation: waveRing2 5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite 1.7s;
+    }
+
+    .wave-3 {
+      animation: waveRing3 5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite 3.4s;
+    }
+
+    .slow-spin {
+      animation: slowRotate 24s linear infinite;
+    }
+
+    .pearl-aura {
+      animation: pearlGlow 4.5s ease-in-out infinite;
+    }
+
+    .shimmer-text {
+      background: linear-gradient(135deg, #ffffff 0%, #d4f3f5 35%, #7ee5e7 65%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerTitle 8s ease infinite;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#021425",
+            "surface-dim": "#071A2B",
+            primary: "#96ccff",
+            secondary: "#2EC4C7",
+            "maritime-blue": "#0B5C8E"
+          },
+          fontFamily: {
+            arabic: ["'IBM Plex Sans Arabic'", "sans-serif"],
+            cinzel: ["'Cinzel'", "serif"],
+            inter: ["'Inter'", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-white min-h-screen w-screen flex items-center justify-center relative select-none">
+<!-- Cinematic Ambient Background with Multilayer Deep Sea Atmosphere -->
+<main class="w-full h-screen flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-b from-[#021425] via-[#05182a] to-[#010b14]">
+<!-- Deep Radial Glow & Light Cones -->
+<div class="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
+<!-- Deep Blue Foundation Ambient -->
+<div class="absolute w-[800px] h-[800px] rounded-full bg-[#0B5C8E]/25 blur-[160px] pointer-events-none pulse-ocean"></div>
+<!-- Vivid Maritime Aqua Center Glow -->
+<div class="absolute w-[450px] h-[450px] rounded-full bg-[#2EC4C7]/20 blur-[110px] pointer-events-none"></div>
+<!-- Slow rotating ethereal light rays -->
+<div class="absolute w-[780px] h-[780px] rounded-full opacity-20 slow-spin pointer-events-none">
+<div class="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#2EC4C7]/30 via-transparent to-transparent"></div>
+</div>
+<!-- Concentric Oceanic Expanding Waves -->
+<div class="absolute w-[220px] h-[220px] rounded-full border border-[#2EC4C7]/40 wave-1 pointer-events-none"></div>
+<div class="absolute w-[220px] h-[220px] rounded-full border border-[#0B5C8E]/50 wave-2 pointer-events-none"></div>
+<div class="absolute w-[220px] h-[220px] rounded-full border border-[#2EC4C7]/20 wave-3 pointer-events-none"></div>
+<!-- Delicate Subtle Orbital Rings -->
+<div class="absolute w-[420px] h-[420px] rounded-full border border-[#2EC4C7]/10 pointer-events-none"></div>
+<div class="absolute w-[640px] h-[640px] rounded-full border border-[#0B5C8E]/15 pointer-events-none"></div>
+</div>
+<!-- Centered Brand Identity Container -->
+<div class="relative z-10 flex flex-col items-center text-center px-6 max-w-xl mx-auto">
+<!-- Brand Logo Emblem -->
+<div class="relative flex items-center justify-center mb-8 sm:mb-10 group">
+<!-- Floating Backdrop Halo -->
+<div class="absolute -inset-6 rounded-full bg-gradient-to-tr from-[#0B5C8E]/40 via-[#2EC4C7]/30 to-transparent blur-2xl opacity-80 pulse-ocean"></div>
+<!-- Inner Glass Ring Frame -->
+<div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-[1.5px] bg-gradient-to-b from-[#2EC4C7]/60 via-[#0B5C8E]/30 to-[#2EC4C7]/10 shadow-[0_0_50px_rgba(46,196,199,0.25)] flex items-center justify-center backdrop-blur-sm">
+<div class="w-full h-full rounded-full bg-[#021425]/80 flex items-center justify-center p-5 overflow-hidden">
+<img alt="مرسى اللؤلؤة" class="w-full h-full object-contain pearl-aura transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida/AEtjO1VuKqcQmFpJqa7ljSVaD9394iTqo74LMQILYQASMS_jo78FIOwp1vQBol6jje4q4QXaM4Lnv52BEeiC6hjpccgjxCOE8n4ymSuqB3hkgCrstgkIBYoSukbArAvwcOOIGCF3V78HHpoqjGTzLYvDGXxi9UdA3vaLb206EisTf-2zom3W4Yr5wtoYCz0d0Otz8SRwaOIvbJgVfHJRdvfBRnAFinmx1c-cUXMpwb5WFfgD4IXAs8Rl26Et3gU"/>
+</div>
+</div>
+</div>
+<!-- Typography Header: Clean, Prestigious & Luxurious -->
+<div class="flex flex-col items-center gap-3">
+<!-- Primary Arabic Brand Name -->
+<h1 class="font-arabic font-bold text-4xl sm:text-5xl lg:text-6xl tracking-wide shimmer-text drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+          مرسى اللؤلؤة
+        </h1>
+<!-- Subtle Spaced Maritime Subtitle -->
+<p class="font-cinzel text-xs sm:text-sm tracking-[0.45em] sm:tracking-[0.55em] text-[#2EC4C7]/80 font-normal uppercase mt-1 pl-[0.45em] sm:pl-[0.55em] drop-shadow-[0_2px_12px_rgba(46,196,199,0.3)]">
+          MARSA MEDITSEA
+        </p>
+</div>
+</div>
+<!-- Bottom ambient gentle gradient vignette -->
+<div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#010810] to-transparent pointer-events-none opacity-80"></div>
+</main>
+</body></html>

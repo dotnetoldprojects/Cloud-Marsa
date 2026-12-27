@@ -1,0 +1,142 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.VerifyReferenceTrimCompatibility = 
+build_property.VerifyReferenceAotCompatibility = 
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = Marsa.Client
+build_property.RootNamespace = Marsa.Client
+build_property.ProjectDir = G:\Marsa-Project\FE\Marsa-Client\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = G:\Marsa-Project\FE\Marsa-Client
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[G:/Marsa-Project/FE/Marsa-Client/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Auth/Pages/ChangePasswordPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcQXV0aFxQYWdlc1xDaGFuZ2VQYXNzd29yZFBhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Auth/Pages/LoginPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcQXV0aFxQYWdlc1xMb2dpblBhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Bookings/Pages/BookingsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcQm9va2luZ3NcUGFnZXNcQm9va2luZ3NQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Customers/Pages/CustomersPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcQ3VzdG9tZXJzXFBhZ2VzXEN1c3RvbWVyc1BhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Dashboard/Pages/DashboardPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcRGFzaGJvYXJkXFBhZ2VzXERhc2hib2FyZFBhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Fleet/Pages/FleetPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcRmxlZXRcUGFnZXNcRmxlZXRQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Payments/Pages/PaymentsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcUGF5bWVudHNcUGFnZXNcUGF5bWVudHNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Pricing/Pages/PricingPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcUHJpY2luZ1xQYWdlc1xQcmljaW5nUGFnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Reports/Pages/ReportsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcUmVwb3J0c1xQYWdlc1xSZXBvcnRzUGFnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Settings/Pages/SettingsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcU2V0dGluZ3NcUGFnZXNcU2V0dGluZ3NQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Tickets/Pages/NewTicketPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcVGlja2V0c1xQYWdlc1xOZXdUaWNrZXRQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Tickets/Pages/TicketDetailPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcVGlja2V0c1xQYWdlc1xUaWNrZXREZXRhaWxQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Tickets/Pages/TicketsPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcVGlja2V0c1xQYWdlc1xUaWNrZXRzUGFnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Treasury/Pages/TreasuryPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcVHJlYXN1cnlcUGFnZXNcVHJlYXN1cnlQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Features/Users/Pages/UsersPage.razor]
+build_metadata.AdditionalFiles.TargetPath = RmVhdHVyZXNcVXNlcnNcUGFnZXNcVXNlcnNQYWdlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/AlertBanner.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcQWxlcnRCYW5uZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/DataTable.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcRGF0YVRhYmxlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/EmptyState.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcRW1wdHlTdGF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/KpiCard.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcS3BpQ2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/LoadingSpinner.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcTG9hZGluZ1NwaW5uZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/Modal.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcTW9kYWwucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/NavItem.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcTmF2SXRlbS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/PageHeader.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcUGFnZUhlYWRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Components/StatusBadge.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbXBvbmVudHNcU3RhdHVzQmFkZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Layouts/AuthLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXExheW91dHNcQXV0aExheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/Shared/Layouts/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXExheW91dHNcTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[G:/Marsa-Project/FE/Marsa-Client/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 

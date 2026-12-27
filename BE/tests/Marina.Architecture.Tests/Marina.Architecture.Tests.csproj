@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Identity\Marina.Modules.Identity\Marina.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Platform\Marina.Modules.Platform\Marina.Modules.Platform.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Hr\Marina.Modules.Hr\Marina.Modules.Hr.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Crm\Marina.Modules.Crm\Marina.Modules.Crm.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Procurement\Marina.Modules.Procurement\Marina.Modules.Procurement.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Fleet\Marina.Modules.Fleet\Marina.Modules.Fleet.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Pricing\Marina.Modules.Pricing\Marina.Modules.Pricing.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Operations\Marina.Modules.Operations\Marina.Modules.Operations.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Finance\Marina.Modules.Finance\Marina.Modules.Finance.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Reporting\Marina.Modules.Reporting\Marina.Modules.Reporting.csproj" />
+  </ItemGroup>
+</Project>

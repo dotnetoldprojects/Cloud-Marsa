@@ -1,0 +1,43 @@
+name: Deploy Marsa (.NET + Blazor WASM)
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x" # عدّلها حسب إصدار SDK المثبت على السيرفر
+
+      - name: Publish Backend
+        run: dotnet publish ./BE/BE.csproj -c Release -o ./artifacts/be
+
+      - name: Publish Blazor WASM Frontend
+        run: dotnet publish ./FE/FE.csproj -c Release -o ./artifacts/fe
+
+      - name: Deploy to IIS (Marsa)
+        shell: pwsh
+        run: |
+          $target = "C:\inetpub\wwwroot\Marsa"
+          Import-Module WebAdministration
+
+          Stop-WebAppPool -Name "Marsa" -ErrorAction SilentlyContinue
+
+          robocopy ".\artifacts\be" $target /MIR /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+
+          # لو Blazor WASM مخدم من نفس الـ Backend على الـ root:
+          # robocopy ".\artifacts\fe\wwwroot" "$target\wwwroot" /MIR /NFL /NDL /NJH /NJS
+
+          # لو الـ FE هيكون تحت مسار فرعي أو فولدر منفصل في IIS:
+          robocopy ".\artifacts\fe\wwwroot" "$target\app" /MIR /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+
+          Start-WebAppPool -Name "Marsa"

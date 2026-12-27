@@ -1,0 +1,47 @@
+@namespace Marsa.Client.Shared.Components
+
+@if (!string.IsNullOrEmpty(Message))
+{
+    <div class="flex items-start gap-space-sm p-space-md rounded-xl border @_classes mb-space-md">
+        <span class="material-symbols-outlined text-[20px] mt-0.5 shrink-0">@_icon</span>
+        <div class="flex-1">
+            @if (!string.IsNullOrEmpty(Title))
+            {
+                <p class="text-headline-sm mb-0.5">@Title</p>
+            }
+            <p class="text-body-sm">@Message</p>
+        </div>
+        @if (Dismissible)
+        {
+            <button class="text-current opacity-60 hover:opacity-100 transition-opacity"
+                    @onclick="() => Message = string.Empty">
+                <span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Message     { get; set; } = "";
+    [Parameter] public string Title       { get; set; } = "";
+    [Parameter] public string Variant     { get; set; } = "error"; // error | warning | info | success
+    [Parameter] public bool   Dismissible { get; set; } = true;
+
+    private string _classes => Variant switch
+    {
+        "error"   => "bg-error-container/20 text-on-error-container border-error/30",
+        "warning" => "bg-primary-fixed/10 text-primary-fixed border-primary-fixed/30",
+        "info"    => "bg-secondary/10 text-secondary border-secondary/30",
+        "success" => "bg-tertiary/10 text-tertiary border-tertiary/30",
+        _         => "bg-surface-container text-on-surface border-outline-variant/30"
+    };
+
+    private string _icon => Variant switch
+    {
+        "error"   => "error",
+        "warning" => "warning",
+        "info"    => "info",
+        "success" => "check_circle",
+        _         => "info"
+    };
+}

@@ -1,0 +1,130 @@
+@page "/treasury"
+@namespace Marsa.Client.Features.Treasury.Pages
+@inject Marsa.Client.Features.Treasury.Services.TreasuryService TreasuryService
+
+<PageTitle>الخزينة والمصروفات — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="الخزينة والمصروفات" Subtitle="إدارة الحسابات والورديات والمصروفات" Icon="account_balance" />
+
+<!-- Tabs -->
+<div class="flex gap-space-sm mb-space-md border-b border-outline-variant/20 overflow-x-auto">
+    @foreach (var (label, idx) in _tabs)
+    {
+        <button class="pb-space-sm px-space-md text-body-md whitespace-nowrap transition-colors @(_tab == idx ? "text-tertiary border-b-2 border-tertiary font-semibold" : "text-on-surface-variant hover:text-on-surface")"
+                @onclick="@(async () => { _tab = idx; await LoadTab(); })">@label</button>
+    }
+</div>
+
+@if (_loading) { <Marsa.Client.Shared.Components.LoadingSpinner /> }
+else if (_tab == 0)
+{
+    <!-- Accounts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md">
+        @foreach (var acc in _accounts)
+        {
+            <div class="bg-surface-container-low rounded-xl p-space-lg border border-outline-variant/10">
+                <div class="flex items-start justify-between mb-space-sm">
+                    <div>
+                        <p class="text-headline-sm text-on-surface">@acc.NameAr</p>
+                        <p class="text-label-sm text-on-surface-variant">@AccountTypeLabel(acc.AccountType)</p>
+                    </div>
+                    <StatusBadge Text="@(acc.IsActive ? "نشط" : "موقوف")" Variant="@(acc.IsActive ? "active" : "error")" />
+                </div>
+                <div class="flex items-end justify-between mt-space-md">
+                    <div>
+                        <p class="text-label-sm text-on-surface-variant">الرصيد الحالي</p>
+                        <p class="font-mono text-data-mono-lg @(acc.CurrentBalance >= 0 ? "text-tertiary" : "text-error")">
+                            @acc.CurrentBalance.ToString("N2") @acc.CurrencyCode
+                        </p>
+                    </div>
+                    @if (!string.IsNullOrEmpty(acc.BankName))
+                    {
+                        <p class="text-label-sm text-on-surface-variant">@acc.BankName</p>
+                    }
+                </div>
+            </div>
+        }
+        @if (!_accounts.Any())
+        {
+            <div class="col-span-full"><Marsa.Client.Shared.Components.EmptyState Icon="account_balance" Title="لا توجد حسابات" /></div>
+        }
+    </div>
+}
+else if (_tab == 1)
+{
+    <!-- Cashier Shifts -->
+    <DataTable TItem="Marsa.Client.Features.Treasury.Models.CashierShiftDto"
+               Items="_shifts" IsLoading="false"
+               EmptyIcon="point_of_sale" EmptyTitle="لا توجد ورديات">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الموظف</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">بداية الوردية</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">نهاية الوردية</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">النقد الافتتاحي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="s">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@s.UserId</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@s.StartedAt.ToString("HH:mm dd/MM")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(s.ClosedAt?.ToString("HH:mm dd/MM") ?? "—")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@s.OpeningCash.ToString("N2")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@(s.IsOpen ? "مفتوحة" : "مغلقة")" Variant="@(s.IsOpen ? "active" : "default")" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else
+{
+    <!-- Expenses -->
+    <DataTable TItem="Marsa.Client.Features.Treasury.Models.ExpenseDto"
+               Items="_expenses" IsLoading="false" TotalCount="_expTotal" Page="_expPage" PageSize="20"
+               PageChanged="@(async p => { _expPage = p; await LoadTab(); })"
+               EmptyIcon="receipt" EmptyTitle="لا توجد مصروفات">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">التاريخ</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الوصف</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الإجمالي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="e">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@e.ExpenseNo</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@e.ExpenseDate.ToString("dd/MM/yyyy")</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@e.Description</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@e.TotalAmount.ToString("N2")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@ExpenseStatusLabel(e.Status)" Variant="@ExpenseStatusVariant(e.Status)" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+
+@code {
+    private int  _tab = 0;
+    private bool _loading = true;
+    private int  _expPage = 1, _expTotal = 0;
+
+    private List<Marsa.Client.Features.Treasury.Models.MoneyAccountDto>  _accounts = [];
+    private List<Marsa.Client.Features.Treasury.Models.CashierShiftDto>  _shifts   = [];
+    private List<Marsa.Client.Features.Treasury.Models.ExpenseDto>       _expenses = [];
+
+    private readonly List<(string Label, int idx)> _tabs =
+    [
+        ("الحسابات", 0), ("ورديات الكاشير", 1), ("المصروفات", 2)
+    ];
+
+    protected override async Task OnInitializedAsync() => await LoadTab();
+
+    private async Task LoadTab()
+    {
+        _loading = true;
+        switch (_tab)
+        {
+            case 0: { var r = await TreasuryService.GetAccountsAsync(); if (r.IsSuccess && r.Value is not null) _accounts = r.Value.ToList(); break; }
+            case 1: { var r = await TreasuryService.GetShiftsAsync();   if (r.IsSuccess && r.Value is not null) _shifts   = r.Value.ToList(); break; }
+            case 2: { var r = await TreasuryService.GetExpensesAsync(_expPage); if (r.IsSuccess && r.Value is not null) { _expenses = r.Value.Items.ToList(); _expTotal = r.Value.Total; } break; }
+        }
+        _loading = false;
+    }
+
+    private static string AccountTypeLabel(byte t)       => t switch { 1 => "نقدي", 2 => "بنكي", 3 => "كاشير", _ => "—" };
+    private static string ExpenseStatusLabel(byte s)     => s switch { 1 => "معلقة", 2 => "معتمدة", 3 => "مرفوضة", _ => "—" };
+    private static string ExpenseStatusVariant(byte s)   => s switch { 1 => "warning", 2 => "active", 3 => "error", _ => "default" };
+}

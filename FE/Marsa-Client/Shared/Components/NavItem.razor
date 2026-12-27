@@ -1,0 +1,30 @@
+@namespace Marsa.Client.Shared.Components
+@implements IDisposable
+@inject NavigationManager Nav
+
+<a href="@Href"
+   @onclick="HandleClick"
+   class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all @(_isActive ? "nav-active" : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface")">
+    <span class="material-symbols-outlined text-[20px]">@Icon</span>
+    <span class="text-body-md">@Label</span>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public string Href  { get; set; } = "/";
+    [Parameter, EditorRequired] public string Icon  { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public EventCallback OnNavigate { get; set; }
+
+    private bool _isActive =>
+        Href == "/"
+            ? Nav.Uri == Nav.BaseUri || Nav.Uri == Nav.BaseUri.TrimEnd('/')
+            : Nav.Uri.Contains(Nav.BaseUri.TrimEnd('/') + Href, StringComparison.OrdinalIgnoreCase);
+
+    protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => StateHasChanged();
+
+    private Task HandleClick() => OnNavigate.HasDelegate ? OnNavigate.InvokeAsync() : Task.CompletedTask;
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

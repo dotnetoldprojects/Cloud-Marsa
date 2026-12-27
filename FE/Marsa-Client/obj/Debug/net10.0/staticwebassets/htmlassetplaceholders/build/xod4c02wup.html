@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مرسى اللؤلؤة | نظام الإدارة البحرية</title>
+    <base href="/" />
+
+    <!-- Google Fonts: Inter + JetBrains Mono + Cairo (Arabic) + Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <!-- Tailwind CSS (compiled — Maritime Obsidian Design System) -->
+    <link rel="stylesheet" href="css/tailwind.output.css" />
+
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.lib.module.js": "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.0ql05aqe1d.lib.module.js",
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.v3fi3igr5h.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.0ql05aqe1d.lib.module.js": "sha256-COWwzg73Z3/o08f86sS51xhS4Ya6UXTEzWvXeOnbv00=",
+    "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.lib.module.js": "sha256-COWwzg73Z3/o08f86sS51xhS4Ya6UXTEzWvXeOnbv00=",
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.js": "sha256-BbiLEV3Sf2qO4qA29i9gRdg1NUruWWFWDDKGxS3wdzE=",
+    "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.v3fi3igr5h.js": "sha256-BbiLEV3Sf2qO4qA29i9gRdg1NUruWWFWDDKGxS3wdzE="
+  }
+}</script>
+</head>
+
+<body class="bg-surface text-on-surface font-sans text-body-md select-none overflow-hidden">
+    <div id="app">
+        <!-- Splash loader shown until Blazor boots -->
+        <div class="min-h-screen flex flex-col items-center justify-center bg-surface gap-space-md">
+            <span class="material-symbols-outlined text-[48px] text-tertiary animate-pulse">anchor</span>
+            <p class="text-on-surface-variant text-label-md tracking-widest uppercase">جاري تحميل النظام...</p>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" class="hidden fixed bottom-4 left-4 right-4 p-space-md bg-error-container text-on-error-container rounded-xl text-body-sm z-50">
+        حدث خطأ غير متوقع.
+        <a href="." class="underline font-semibold mr-2">إعادة تحميل</a>
+        <span class="dismiss cursor-pointer float-left">✕</span>
+    </div>
+
+    <script src="_framework/blazor.webassembly.sqtsbfbg9z.js"></script>
+</body>
+
+</html>

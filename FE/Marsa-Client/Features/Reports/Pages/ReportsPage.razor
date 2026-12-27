@@ -1,0 +1,155 @@
+@page "/reports"
+@namespace Marsa.Client.Features.Reports.Pages
+@inject Marsa.Client.Features.Reports.Services.ReportsService ReportsService
+
+<PageTitle>التقارير والإحصائيات — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="التقارير والإحصائيات" Subtitle="تقارير المبيعات والمالية والتشغيل" Icon="insights" />
+
+<!-- Tabs -->
+<div class="flex gap-space-sm mb-space-md border-b border-outline-variant/20 overflow-x-auto">
+    @foreach (var (label, idx) in _tabs)
+    {
+        <button class="pb-space-sm px-space-md text-body-md whitespace-nowrap transition-colors @(_tab == idx ? "text-tertiary border-b-2 border-tertiary font-semibold" : "text-on-surface-variant hover:text-on-surface")"
+                @onclick="@(async () => { _tab = idx; await LoadTab(); })">@label</button>
+    }
+</div>
+
+@if (_loading) { <Marsa.Client.Shared.Components.LoadingSpinner /> }
+else if (_tab == 0)
+{
+    <DataTable TItem="Marsa.Client.Features.Reports.Models.AccountBalanceReportDto"
+               Items="_accountBalances" IsLoading="false"
+               EmptyIcon="account_balance" EmptyTitle="لا توجد بيانات">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحساب</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الافتتاحي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحركات</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الرصيد الحالي</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface font-medium">@r.NameAr</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@r.OpeningBalance.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono @(r.MovementTotal >= 0 ? "text-tertiary" : "text-error")">@r.MovementTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono @(r.CurrentBalance >= 0 ? "text-tertiary" : "text-error") font-semibold">@r.CurrentBalance.ToString("N2") @r.CurrencyCode</td>
+        </RowTemplate>
+    </DataTable>
+}
+else if (_tab == 1)
+{
+    <DataTable TItem="Marsa.Client.Features.Reports.Models.OutstandingInvoiceReportDto"
+               Items="_outstandingInvoices" IsLoading="false"
+               EmptyIcon="receipt_long" EmptyTitle="لا توجد فواتير معلقة">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم الفاتورة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">التاريخ</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الإجمالي</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المدفوع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المتبقي</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@r.InvoiceNo</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@r.IssuedAt.ToString("dd/MM/yyyy")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@r.GrandTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@r.PaidTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-error font-semibold">@r.OutstandingAmount.ToString("N2")</td>
+        </RowTemplate>
+    </DataTable>
+}
+else if (_tab == 2)
+{
+    <DataTable TItem="Marsa.Client.Features.Reports.Models.OwnerBalanceReportDto"
+               Items="_ownerBalances" IsLoading="false"
+               EmptyIcon="real_estate_agent" EmptyTitle="لا توجد بيانات ملاك">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المالك</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المستحق</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المدفوع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الرصيد</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@r.OwnerId</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@r.EarnedTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@r.PaidTotal.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono @(r.Balance >= 0 ? "text-tertiary" : "text-error") font-semibold">@r.Balance.ToString("N2")</td>
+        </RowTemplate>
+    </DataTable>
+}
+else if (_tab == 3)
+{
+    <DataTable TItem="Marsa.Client.Features.Reports.Models.AssetOverviewReportDto"
+               Items="_assetsReport" IsLoading="false"
+               EmptyIcon="directions_boat" EmptyTitle="لا توجد أصول">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">النوع</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">التسجيل</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">مشغّل</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface font-medium">@r.Name</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@r.AssetTypeNameAr</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(r.RegistrationNo ?? "—")</td>
+            <td class="px-space-md py-space-sm"><span class="text-label-sm @(r.IsOperated ? "text-tertiary" : "text-outline")">@(r.IsOperated ? "✓" : "—")</span></td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@AssetStatusLabel(r.Status)" Variant="@AssetStatusVariant(r.Status)" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else
+{
+    <DataTable TItem="Marsa.Client.Features.Reports.Models.ActiveMooringContractReportDto"
+               Items="_mooringContracts" IsLoading="false"
+               EmptyIcon="anchor" EmptyTitle="لا توجد عقود رسو نشطة">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم العقد</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الأصل</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">دورة الفوترة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المبلغ</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">تاريخ البداية</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@r.ContractNo</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">#@r.AssetId</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@BillingCycleLabel(r.BillingCycle)</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@r.RateAmount.ToString("N2")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@r.StartDate.ToString("dd/MM/yyyy")</td>
+        </RowTemplate>
+    </DataTable>
+}
+
+@code {
+    private int  _tab     = 0;
+    private bool _loading = true;
+
+    private List<Marsa.Client.Features.Reports.Models.AccountBalanceReportDto>      _accountBalances   = [];
+    private List<Marsa.Client.Features.Reports.Models.OutstandingInvoiceReportDto>  _outstandingInvoices = [];
+    private List<Marsa.Client.Features.Reports.Models.OwnerBalanceReportDto>        _ownerBalances     = [];
+    private List<Marsa.Client.Features.Reports.Models.AssetOverviewReportDto>       _assetsReport      = [];
+    private List<Marsa.Client.Features.Reports.Models.ActiveMooringContractReportDto>_mooringContracts = [];
+
+    private readonly List<(string Label, int idx)> _tabs =
+    [
+        ("أرصدة الحسابات", 0), ("الفواتير المعلقة", 1), ("مستحقات الملاك", 2), ("الأصول", 3), ("عقود الرسو", 4)
+    ];
+
+    protected override async Task OnInitializedAsync() => await LoadTab();
+
+    private async Task LoadTab()
+    {
+        _loading = true;
+        switch (_tab)
+        {
+            case 0: { var r = await ReportsService.GetAccountBalancesAsync();       if (r.IsSuccess && r.Value is not null) _accountBalances    = r.Value.ToList(); break; }
+            case 1: { var r = await ReportsService.GetOutstandingInvoicesAsync();   if (r.IsSuccess && r.Value is not null) _outstandingInvoices = r.Value.ToList(); break; }
+            case 2: { var r = await ReportsService.GetOwnerBalancesAsync();         if (r.IsSuccess && r.Value is not null) _ownerBalances       = r.Value.ToList(); break; }
+            case 3: { var r = await ReportsService.GetAssetsAsync();                if (r.IsSuccess && r.Value is not null) _assetsReport        = r.Value.ToList(); break; }
+            case 4: { var r = await ReportsService.GetActiveMooringContractsAsync();if (r.IsSuccess && r.Value is not null) _mooringContracts    = r.Value.ToList(); break; }
+        }
+        _loading = false;
+    }
+
+    private static string AssetStatusLabel(byte s)   => s switch { 1 => "متاح", 2 => "صيانة", 3 => "خارج الخدمة", _ => "—" };
+    private static string AssetStatusVariant(byte s)  => s switch { 1 => "active", 2 => "warning", 3 => "error", _ => "default" };
+    private static string BillingCycleLabel(byte c)   => c switch { 1 => "شهري", 2 => "سنوي", 3 => "مرة واحدة", _ => "—" };
+}

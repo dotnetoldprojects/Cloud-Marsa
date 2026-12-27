@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Marina.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Marina.Application.Abstractions\Marina.Application.Abstractions.csproj" />
+    <ProjectReference Include="..\Marina.SharedKernel\Marina.SharedKernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="dbup-sqlserver" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- SQL scripts live in /db and are embedded so startup works from any working directory. -->
+    <EmbeddedResource Include="..\..\..\db\catalog\*.sql" LogicalName="db.catalog.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\..\db\tenant\*.sql" LogicalName="db.tenant.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

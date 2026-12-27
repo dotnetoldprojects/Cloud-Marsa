@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Marina.Modules.Platform</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Marina.Modules.Platform.Contracts\Marina.Modules.Platform.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Marina.Application.Abstractions\Marina.Application.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Marina.SharedKernel\Marina.SharedKernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+  </ItemGroup>
+</Project>

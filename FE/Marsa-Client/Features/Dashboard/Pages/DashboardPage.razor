@@ -1,0 +1,153 @@
+@page "/"
+@namespace Marsa.Client.Features.Dashboard.Pages
+@inject Marsa.Client.Core.Abstractions.IApiClient Api
+
+<PageTitle>لوحة التحكم — مرسى اللؤلؤة</PageTitle>
+
+<!-- Page Header -->
+<Marsa.Client.Shared.Components.PageHeader
+    Title="غرفة التحكم الملاحية"
+    Subtitle="نظرة عامة فورية على عمليات المرسى"
+    Icon="space_dashboard">
+    <Actions>
+        <span class="font-mono text-data-mono text-tertiary">@DateTime.Now.ToString("HH:mm — dd/MM/yyyy")</span>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+@if (_loading)
+{
+    <Marsa.Client.Shared.Components.LoadingSpinner Message="جاري تحميل بيانات اللوحة..." />
+}
+else
+{
+    <!-- KPI Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">
+        <Marsa.Client.Shared.Components.KpiCard
+            Label="تذاكر اليوم"
+            Value="@_stats.TodayTickets.ToString()"
+            Icon="confirmation_number"
+            Sub="تذكرة نشطة"
+            TrendLabel="+12% عن أمس"
+            TrendUp="true"
+            Color="tertiary" />
+        <Marsa.Client.Shared.Components.KpiCard
+            Label="إيرادات اليوم"
+            Value="@($"{_stats.TodayRevenue:N0} SAR")"
+            Icon="payments"
+            Sub="صافي الإيراد"
+            TrendLabel="+8% عن أمس"
+            TrendUp="true"
+            Color="primary" />
+        <Marsa.Client.Shared.Components.KpiCard
+            Label="الأصول النشطة"
+            Value="@_stats.ActiveAssets.ToString()"
+            Icon="directions_boat"
+            Sub="@($"من إجمالي {_stats.TotalAssets} أصل")"
+            Color="secondary" />
+        <Marsa.Client.Shared.Components.KpiCard
+            Label="حجوزات معلقة"
+            Value="@_stats.PendingBookings.ToString()"
+            Icon="calendar_month"
+            Sub="تحتاج تأكيد"
+            TrendLabel="@(_stats.PendingBookings > 0 ? "يحتاج مراجعة" : "لا توجد")"
+            TrendUp="@(_stats.PendingBookings == 0)"
+            Color="@(_stats.PendingBookings > 0 ? "error" : "tertiary")" />
+    </div>
+
+    <!-- Active Tickets Table -->
+    <div class="bg-surface-container-low rounded-xl p-space-lg mb-space-lg">
+        <div class="flex items-center justify-between mb-space-md">
+            <h2 class="text-headline-sm text-on-surface font-semibold flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-tertiary">confirmation_number</span>
+                التذاكر النشطة الآن
+            </h2>
+            <a href="/tickets" class="text-tertiary text-body-sm hover:underline flex items-center gap-1">
+                عرض الكل <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+            </a>
+        </div>
+
+        <DataTable TItem="ActiveTicketRow"
+                   Items="_activeTickets"
+                   IsLoading="false"
+                   EmptyIcon="confirmation_number"
+                   EmptyTitle="لا توجد تذاكر نشطة حالياً">
+            <HeaderTemplate>
+                <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم التذكرة</th>
+                <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الأصل</th>
+                <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">العميل</th>
+                <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">وقت البدء</th>
+                <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+            </HeaderTemplate>
+            <RowTemplate Context="row">
+                <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@row.TicketNo</td>
+                <td class="px-space-md py-space-sm text-body-sm text-on-surface">@row.AssetName</td>
+                <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(row.CustomerName ?? "—")</td>
+                <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@row.StartAt.ToString("HH:mm")</td>
+                <td class="px-space-md py-space-sm">
+                    <Marsa.Client.Shared.Components.StatusBadge
+                        Text="@(row.Status == 2 ? "جارية" : "مصدرة")"
+                        Variant="@(row.Status == 2 ? "active" : "info")" />
+                </td>
+            </RowTemplate>
+        </DataTable>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+        @foreach (var action in _quickActions)
+        {
+            <a href="@action.Href"
+               class="flex flex-col items-center gap-space-sm p-space-lg bg-surface-container-low rounded-xl hover:bg-surface-container-high transition-colors group">
+                <span class="material-symbols-outlined text-[28px] text-tertiary group-hover:text-primary transition-colors">@action.Icon</span>
+                <span class="text-body-sm text-on-surface text-center">@action.Label</span>
+            </a>
+        }
+    </div>
+}
+
+@code {
+    private bool _loading = true;
+
+    // Stub stats — سيُستبدل بـ API call
+    private DashboardStats _stats = new();
+    private List<ActiveTicketRow> _activeTickets = [];
+
+    private readonly List<(string Href, string Icon, string Label)> _quickActions =
+    [
+        ("/tickets/new",   "confirmation_number", "تذكرة جديدة"),
+        ("/bookings/new",  "calendar_month",      "حجز جديد"),
+        ("/payments",      "receipt_long",        "الفواتير"),
+        ("/reports",       "insights",            "التقارير"),
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(500); // placeholder until API
+        _stats = new DashboardStats
+        {
+            TodayTickets   = 24,
+            TodayRevenue   = 18_450m,
+            ActiveAssets   = 12,
+            TotalAssets    = 18,
+            PendingBookings = 3
+        };
+        _activeTickets =
+        [
+            new(1021, "جت سكي A1", "أحمد الغامدي",   DateTime.Now.AddMinutes(-25), 2),
+            new(1022, "جت سكي A3", "سارة العمري",    DateTime.Now.AddMinutes(-10), 2),
+            new(1023, "قارب نزهة B2", null,           DateTime.Now.AddMinutes(-5),  1),
+        ];
+        _loading = false;
+    }
+
+    private sealed record DashboardStats
+    {
+        public int     TodayTickets    { get; init; }
+        public decimal TodayRevenue    { get; init; }
+        public int     ActiveAssets    { get; init; }
+        public int     TotalAssets     { get; init; }
+        public int     PendingBookings { get; init; }
+    }
+
+    private sealed record ActiveTicketRow(int TicketNo, string AssetName, string? CustomerName, DateTime StartAt, byte Status);
+}

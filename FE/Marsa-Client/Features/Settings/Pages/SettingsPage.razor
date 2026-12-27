@@ -1,0 +1,63 @@
+@page "/settings"
+@namespace Marsa.Client.Features.Settings.Pages
+@inject Marsa.Client.Core.Abstractions.IApiClient Api
+
+<PageTitle>إعدادات النظام — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="إعدادات النظام" Subtitle="بيانات الشركة والإعدادات العامة" Icon="settings" />
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg">
+    <!-- Tenant Info Card -->
+    <div class="bg-surface-container-low rounded-xl p-space-lg">
+        <h2 class="text-headline-sm text-on-surface mb-space-md flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-[20px] text-tertiary">business</span>
+            بيانات الشركة
+        </h2>
+        <div class="space-y-space-md">
+            @foreach (var field in _tenantFields)
+            {
+                <div class="flex flex-col gap-1">
+                    <label class="text-label-md text-on-surface-variant">@field.Label</label>
+                    <input class="h-9 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary"
+                           value="@field.Value" placeholder="@field.Label" />
+                </div>
+            }
+            <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors">
+                حفظ التغييرات
+            </button>
+        </div>
+    </div>
+
+    <!-- System Info -->
+    <div class="bg-surface-container-low rounded-xl p-space-lg">
+        <h2 class="text-headline-sm text-on-surface mb-space-md flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-[20px] text-tertiary">info</span>
+            معلومات النظام
+        </h2>
+        <div class="space-y-space-sm">
+            <div class="flex justify-between py-space-sm border-b border-outline-variant/10">
+                <span class="text-body-sm text-on-surface-variant">الإصدار</span>
+                <span class="font-mono text-data-mono text-tertiary">v1.0.0</span>
+            </div>
+            <div class="flex justify-between py-space-sm border-b border-outline-variant/10">
+                <span class="text-body-sm text-on-surface-variant">المنصة</span>
+                <span class="font-mono text-data-mono text-on-surface">.NET 10 / Blazor WASM</span>
+            </div>
+            <div class="flex justify-between py-space-sm">
+                <span class="text-body-sm text-on-surface-variant">التاريخ</span>
+                <span class="font-mono text-data-mono text-on-surface">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly List<(string Label, string Value)> _tenantFields =
+    [
+        ("اسم الشركة بالعربي",    "مرسى اللؤلؤة"),
+        ("اسم الشركة بالإنجليزي", "Marsa Al-Lu'lu'ah"),
+        ("رقم الضريبة",           ""),
+        ("العنوان",               ""),
+        ("المنطقة الزمنية",       "Asia/Riyadh"),
+    ];
+}

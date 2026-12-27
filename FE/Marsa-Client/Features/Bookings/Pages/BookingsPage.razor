@@ -1,0 +1,56 @@
+@page "/bookings"
+@namespace Marsa.Client.Features.Bookings.Pages
+@inject Marsa.Client.Features.Bookings.Services.BookingsService BookingsService
+
+<PageTitle>الحجوزات والرحلات — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="الحجوزات والرحلات" Subtitle="إدارة حجوزات العملاء والرحلات" Icon="calendar_month">
+    <Actions>
+        <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            حجز جديد
+        </button>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+<DataTable TItem="Marsa.Client.Features.Bookings.Models.BookingDto"
+           Items="_bookings" IsLoading="_loading"
+           TotalCount="_total" Page="_page" PageSize="20"
+           PageChanged="p => { _page = p; _ = LoadAsync(); }"
+           EmptyIcon="calendar_month" EmptyTitle="لا توجد حجوزات">
+    <HeaderTemplate>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المصدر</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">جهة الاتصال</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الموعد المطلوب</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المبلغ</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+    </HeaderTemplate>
+    <RowTemplate Context="b">
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">#@b.BookingNo</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface">@b.SourceNameAr</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(b.ContactName ?? $"عميل #{b.CustomerId}")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(b.RequestedStartAt?.ToString("dd/MM HH:mm") ?? "—")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface">@(b.QuotedAmount?.ToString("N2") ?? "—")</td>
+        <td class="px-space-md py-space-sm"><StatusBadge Text="@BookingStatusLabel(b.Status)" Variant="@BookingStatusVariant(b.Status)" /></td>
+    </RowTemplate>
+</DataTable>
+
+@code {
+    private List<Marsa.Client.Features.Bookings.Models.BookingDto> _bookings = [];
+    private bool  _loading = true;
+    private int   _page = 1, _total = 0;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        var r = await BookingsService.GetBookingsAsync(_page);
+        if (r.IsSuccess && r.Value is not null) { _bookings = r.Value.Items.ToList(); _total = r.Value.Total; }
+        _loading = false;
+    }
+
+    private static string BookingStatusLabel(byte s) => s switch { 1 => "جديد", 2 => "مؤكد", 3 => "ملغى", 4 => "تم التحقق", _ => "—" };
+    private static string BookingStatusVariant(byte s) => s switch { 1 => "info", 2 => "active", 3 => "error", 4 => "success", _ => "default" };
+}

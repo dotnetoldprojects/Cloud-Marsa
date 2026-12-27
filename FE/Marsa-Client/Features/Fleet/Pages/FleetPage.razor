@@ -1,0 +1,96 @@
+@page "/fleet"
+@namespace Marsa.Client.Features.Fleet.Pages
+@inject Marsa.Client.Features.Fleet.Services.FleetService FleetService
+
+<PageTitle>الأسطول والزوارق — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader
+    Title="الأسطول والزوارق"
+    Subtitle="إدارة أصول المرسى والزوارق والجت سكي"
+    Icon="directions_boat">
+    <Actions>
+        <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            إضافة أصل
+        </button>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-space-sm mb-space-md bg-surface-container-low p-space-md rounded-xl">
+    <select class="h-9 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface text-body-sm border border-outline-variant/40 focus:outline-none focus:border-tertiary w-full sm:w-auto"
+            @onchange="OnStatusChanged">
+        <option value="">كل الحالات</option>
+        <option value="1">متاح</option>
+        <option value="2">في الصيانة</option>
+        <option value="3">خارج الخدمة</option>
+    </select>
+    <div class="hidden sm:block flex-1"></div>
+    <span class="text-label-sm text-on-surface-variant">المجموع: @_total أصل</span>
+</div>
+
+<DataTable TItem="Marsa.Client.Features.Fleet.Models.AssetDto"
+           Items="_assets"
+           IsLoading="_loading"
+           TotalCount="_total"
+           Page="_page"
+           PageSize="20"
+           PageChanged="p => { _page = p; _ = LoadAsync(); }"
+           EmptyIcon="directions_boat"
+           EmptyTitle="لا توجد أصول"
+           EmptySubtitle="أضف أول أصل في المرسى">
+    <HeaderTemplate>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الكود</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">النوع</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">رقم التسجيل</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">مشغّل</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+    </HeaderTemplate>
+    <RowTemplate Context="a">
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">@a.Code</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface font-medium">@a.Name</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@a.AssetTypeNameAr</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(a.RegistrationNo ?? "—")</td>
+        <td class="px-space-md py-space-sm">
+            <span class="text-label-sm @(a.IsOperated ? "text-tertiary" : "text-outline")">
+                @(a.IsOperated ? "✓ نعم" : "لا")
+            </span>
+        </td>
+        <td class="px-space-md py-space-sm">
+            <StatusBadge Text="@AssetStatusLabel(a.Status)" Variant="@AssetStatusVariant(a.Status)" />
+        </td>
+    </RowTemplate>
+</DataTable>
+
+@code {
+    private List<Marsa.Client.Features.Fleet.Models.AssetDto> _assets = [];
+    private bool  _loading = true;
+    private int   _page    = 1;
+    private int   _total   = 0;
+    private byte? _statusFilter;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task OnStatusChanged(ChangeEventArgs e)
+    {
+        _statusFilter = string.IsNullOrEmpty(e.Value?.ToString()) ? null : byte.Parse(e.Value.ToString()!);
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        var result = await FleetService.GetAssetsAsync(_page, 20, _statusFilter);
+        if (result.IsSuccess && result.Value is not null)
+        {
+            _assets = result.Value.Items.ToList();
+            _total  = result.Value.Total;
+        }
+        _loading = false;
+    }
+
+    private static string AssetStatusLabel(byte s) => s switch { 1 => "متاح", 2 => "صيانة", 3 => "خارج الخدمة", _ => "—" };
+    private static string AssetStatusVariant(byte s) => s switch { 1 => "active", 2 => "warning", 3 => "error", _ => "default" };
+}

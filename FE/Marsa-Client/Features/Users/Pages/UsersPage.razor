@@ -1,0 +1,48 @@
+@page "/users"
+@namespace Marsa.Client.Features.Users.Pages
+@inject Marsa.Client.Features.Users.Services.UsersService UsersService
+
+<PageTitle>المستخدمين والصلاحيات — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="المستخدمين والصلاحيات" Subtitle="إدارة حسابات المستخدمين والأدوار" Icon="manage_accounts">
+    <Actions>
+        <button class="h-9 px-space-md rounded-lg bg-primary-container text-on-primary-container text-body-md font-semibold flex items-center gap-space-xs hover:bg-tertiary-container hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            مستخدم جديد
+        </button>
+    </Actions>
+</Marsa.Client.Shared.Components.PageHeader>
+
+<DataTable TItem="Marsa.Client.Features.Users.Models.UserDto"
+           Items="_users" IsLoading="_loading"
+           EmptyIcon="manage_accounts" EmptyTitle="لا يوجد مستخدمون">
+    <HeaderTemplate>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">اسم المستخدم</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم الكامل</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الأدوار</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">آخر دخول</th>
+        <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+    </HeaderTemplate>
+    <RowTemplate Context="u">
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">@u.UserName</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface">@u.FullNameAr</td>
+        <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(u.Roles.Count > 0 ? string.Join("، ", u.Roles) : "—")</td>
+        <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(u.LastLoginAt?.ToString("dd/MM HH:mm") ?? "لم يدخل")</td>
+        <td class="px-space-md py-space-sm"><StatusBadge Text="@(u.IsActive ? "نشط" : "موقوف")" Variant="@(u.IsActive ? "active" : "error")" /></td>
+    </RowTemplate>
+</DataTable>
+
+@code {
+    private List<Marsa.Client.Features.Users.Models.UserDto> _users = [];
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        var r = await UsersService.GetUsersAsync();
+        if (r.IsSuccess && r.Value is not null) _users = r.Value.ToList();
+        _loading = false;
+    }
+}

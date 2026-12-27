@@ -1,0 +1,131 @@
+@page "/pricing"
+@namespace Marsa.Client.Features.Pricing.Pages
+@inject Marsa.Client.Features.Pricing.Services.PricingService PricingService
+
+<PageTitle>التسعير والتعريفة — مرسى اللؤلؤة</PageTitle>
+
+<Marsa.Client.Shared.Components.PageHeader Title="التسعير والتعريفة" Subtitle="إدارة المدد وقوائم الأسعار والعمولات والخصومات" Icon="sell" />
+
+<!-- Tabs -->
+<div class="flex gap-space-sm mb-space-md border-b border-outline-variant/20 overflow-x-auto">
+    @foreach (var (label, idx) in _tabs)
+    {
+        <button class="pb-space-sm px-space-md text-body-md whitespace-nowrap transition-colors @(_tab == idx ? "text-tertiary border-b-2 border-tertiary font-semibold" : "text-on-surface-variant hover:text-on-surface")"
+                @onclick="@(async () => { _tab = idx; await LoadTab(); })">@label</button>
+    }
+</div>
+
+@if (_loading)
+{
+    <Marsa.Client.Shared.Components.LoadingSpinner />
+}
+else if (_tab == 0)
+{
+    <DataTable TItem="Marsa.Client.Features.Pricing.Models.DurationDto"
+               Items="_durations" IsLoading="false"
+               EmptyIcon="schedule" EmptyTitle="لا توجد مدد">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الكود</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الدقائق</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="d">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">@d.Code</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@d.NameAr</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@d.Minutes د</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@(d.IsActive ? "نشط" : "موقوف")" Variant="@(d.IsActive ? "active" : "error")" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else if (_tab == 1)
+{
+    <DataTable TItem="Marsa.Client.Features.Pricing.Models.PriceListItemDto"
+               Items="_priceItems" IsLoading="false"
+               EmptyIcon="sell" EmptyTitle="لا توجد أسعار">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">المدة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">السعر</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الوقت الإضافي/د</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="p">
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@p.DurationNameAr</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@p.Price.ToString("N2") ر.س</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-on-surface-variant">@(p.OvertimeRatePerMinute?.ToString("N2") ?? "—")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@(p.IsActive ? "نشط" : "موقوف")" Variant="@(p.IsActive ? "active" : "error")" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else if (_tab == 2)
+{
+    <DataTable TItem="Marsa.Client.Features.Pricing.Models.CommissionRuleDto"
+               Items="_commRules" IsLoading="false"
+               EmptyIcon="percent" EmptyTitle="لا توجد قواعد عمولات">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">نوع المستفيد</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">طريقة الحساب</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">القيمة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="r">
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@RecipientKindLabel(r.RecipientKind)</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(r.CalcMethod == 1 ? "نسبة مئوية" : "مبلغ ثابت")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@r.Value.ToString("N2") @(r.CalcMethod == 1 ? "%" : "ر.س")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@(r.IsActive ? "نشط" : "موقوف")" Variant="@(r.IsActive ? "active" : "error")" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+else
+{
+    <DataTable TItem="Marsa.Client.Features.Pricing.Models.DiscountProgramDto"
+               Items="_discounts" IsLoading="false"
+               EmptyIcon="discount" EmptyTitle="لا توجد برامج خصم">
+        <HeaderTemplate>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الكود</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الاسم</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الطريقة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">القيمة</th>
+            <th class="px-space-md py-space-sm text-label-sm text-on-surface-variant text-right font-medium">الحالة</th>
+        </HeaderTemplate>
+        <RowTemplate Context="d">
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-primary">@d.Code</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface">@d.NameAr</td>
+            <td class="px-space-md py-space-sm text-body-sm text-on-surface-variant">@(d.Method == 1 ? "نسبة %" : "مبلغ ثابت")</td>
+            <td class="px-space-md py-space-sm font-mono text-data-mono text-tertiary">@d.Value.ToString("N2") @(d.Method == 1 ? "%" : "ر.س")</td>
+            <td class="px-space-md py-space-sm"><StatusBadge Text="@(d.IsActive ? "نشط" : "موقوف")" Variant="@(d.IsActive ? "active" : "error")" /></td>
+        </RowTemplate>
+    </DataTable>
+}
+
+@code {
+    private int  _tab     = 0;
+    private bool _loading = true;
+
+    private List<Marsa.Client.Features.Pricing.Models.DurationDto>       _durations  = [];
+    private List<Marsa.Client.Features.Pricing.Models.PriceListItemDto>  _priceItems = [];
+    private List<Marsa.Client.Features.Pricing.Models.CommissionRuleDto> _commRules  = [];
+    private List<Marsa.Client.Features.Pricing.Models.DiscountProgramDto>_discounts  = [];
+
+    private readonly List<(string Label, int idx)> _tabs =
+    [
+        ("المدد والأوقات", 0), ("قائمة الأسعار", 1), ("قواعد العمولات", 2), ("برامج الخصم", 3)
+    ];
+
+    protected override async Task OnInitializedAsync() => await LoadTab();
+
+    private async Task LoadTab()
+    {
+        _loading = true;
+        switch (_tab)
+        {
+            case 0: { var r = await PricingService.GetDurationsAsync();      if (r.IsSuccess && r.Value is not null) _durations  = r.Value.Items.ToList(); break; }
+            case 1: { var r = await PricingService.GetPriceListItemsAsync(); if (r.IsSuccess && r.Value is not null) _priceItems = r.Value.Items.ToList(); break; }
+            case 2: { var r = await PricingService.GetCommissionRulesAsync();if (r.IsSuccess && r.Value is not null) _commRules  = r.Value.Items.ToList(); break; }
+            case 3: { var r = await PricingService.GetDiscountProgramsAsync();if (r.IsSuccess && r.Value is not null) _discounts = r.Value.Items.ToList(); break; }
+        }
+        _loading = false;
+    }
+
+    private static string RecipientKindLabel(byte k) => k switch { 1 => "كاشير داخلي", 2 => "كاشير خارجي", 3 => "سائق", _ => "—" };
+}

@@ -1,0 +1,11 @@
+@namespace Marsa.Client.Shared.Layouts
+@inherits LayoutComponentBase
+
+<div class="min-h-screen w-full flex items-center justify-center p-gutter bg-surface overflow-hidden relative select-none">
+    <!-- Atmospheric glow effects -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-36 -right-28 w-96 h-96 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 rounded-full bg-tertiary-container/15 blur-[100px] pointer-events-none"></div>
+
+    @Body
+</div>

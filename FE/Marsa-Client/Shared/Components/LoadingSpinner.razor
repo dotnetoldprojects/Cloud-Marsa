@@ -1,0 +1,13 @@
+@namespace Marsa.Client.Shared.Components
+
+<div class="flex flex-col items-center justify-center gap-space-md py-space-xl">
+    <span class="material-symbols-outlined text-[36px] text-tertiary animate-spin">refresh</span>
+    @if (!string.IsNullOrEmpty(Message))
+    {
+        <span class="text-label-md text-on-surface-variant">@Message</span>
+    }
+</div>
+
+@code {
+    [Parameter] public string Message { get; set; } = "جاري التحميل...";
+}
