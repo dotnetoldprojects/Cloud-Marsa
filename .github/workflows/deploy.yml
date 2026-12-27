@@ -72,8 +72,10 @@ jobs:
               /NFL /NDL /NJH /NJS
             if ($LASTEXITCODE -ge 8) { throw "robocopy BE failed with exit code $LASTEXITCODE" }
 
-            # تأكيد صلاحيات App_Data\keys بعد النشر
-            icacls "$target\App_Data" /grant "IIS AppPool\$poolName:(OI)(CI)M" /T | Out-Null
+            # تأكيد صلاحيات App_Data\keys بعد النشر بدون تعارض ':' مع المتغير
+            $aclTarget = "IIS AppPool\${poolName}:(OI)(CI)M"
+            & icacls "$target\App_Data" /grant $aclTarget /T | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "icacls failed with exit code $LASTEXITCODE" }
 
             $feWwwroot = ".\artifacts\fe\wwwroot"
             if (-not (Test-Path $feWwwroot)) {
