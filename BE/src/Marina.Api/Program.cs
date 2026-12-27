@@ -15,6 +15,7 @@ using Marina.Modules.Procurement;
 using Marina.Modules.Reporting;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using Scalar.AspNetCore;
 using Serilog;
@@ -89,6 +90,24 @@ try
     app.UseStatusCodePages();
 
     app.UseSerilogRequestLogging();
+
+    // The Blazor WASM bundle is published to ./app by the deploy workflow.
+    // Serve it from the site root so the SPA and the API share one origin.
+    var frontendRoot = Path.Combine(app.Environment.ContentRootPath, "app");
+    var frontendIndex = Path.Combine(frontendRoot, "index.html");
+    var hasFrontend = File.Exists(frontendIndex);
+    if (hasFrontend)
+    {
+        var frontendFiles = new PhysicalFileProvider(frontendRoot);
+        app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = frontendFiles });
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = frontendFiles,
+            ServeUnknownFileTypes = true,
+            DefaultContentType = "application/octet-stream"
+        });
+    }
+
     app.UseCors();
     app.UseRateLimiter();
     app.UseAuthentication();
@@ -130,6 +149,31 @@ try
     app.MapFinanceEndpoints();
     app.MapOperationsEndpoints();
     app.MapReportingEndpoints();
+
+    if (hasFrontend)
+    {
+        // Old /app/... links -> site root.
+        app.MapGet("/app", () => Results.Redirect("/"));
+        app.MapGet("/app/{**path}", (string? path) =>
+            Results.Redirect(string.IsNullOrWhiteSpace(path) ? "/" : $"/{path.TrimStart('/')}"));
+
+        // SPA fallback for client-side Blazor routes (keep API/health/docs 404s intact).
+        app.MapFallback(async context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api")
+                || context.Request.Path.StartsWithSegments("/health")
+                || context.Request.Path.StartsWithSegments("/openapi")
+                || context.Request.Path.StartsWithSegments("/scalar"))
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                return;
+            }
+
+            context.Response.ContentType = "text/html; charset=utf-8";
+            context.Response.Headers.CacheControl = "no-cache";
+            await context.Response.SendFileAsync(frontendIndex);
+        });
+    }
 
     app.Run();
 }
