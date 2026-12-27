@@ -19,7 +19,7 @@ jobs:
         run: dotnet publish ./BE/src/Marina.Api/Marina.Api.csproj -c Release -o ./artifacts/be
 
       - name: Publish Blazor WASM Frontend
-        run: dotnet publish ./FE/FE.csproj -c Release -o ./artifacts/fe
+        run: dotnet publish ./FE/Marsa-Client/Marsa-Client.csproj -c Release -o ./artifacts/fe
 
       - name: Deploy to IIS (Marsa)
         shell: powershell
