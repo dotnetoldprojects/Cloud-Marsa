@@ -104,7 +104,22 @@ try
         {
             FileProvider = frontendFiles,
             ServeUnknownFileTypes = true,
-            DefaultContentType = "application/octet-stream"
+            DefaultContentType = "application/octet-stream",
+            OnPrepareResponse = ctx =>
+            {
+                // Never let CDNs/browsers cache the service worker, shell, or runtime config.
+                var name = ctx.File.Name;
+                if (name.Equals("service-worker.js", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("index.html", StringComparison.OrdinalIgnoreCase)
+                    || name.StartsWith("appsettings", StringComparison.OrdinalIgnoreCase))
+                {
+                    ctx.Context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
+                }
+                else if (ctx.Context.Request.Path.StartsWithSegments("/_framework"))
+                {
+                    ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+                }
+            }
         });
     }
 
