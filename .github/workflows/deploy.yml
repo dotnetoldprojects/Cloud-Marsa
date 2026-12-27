@@ -11,10 +11,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "9.0.x" # عدّلها حسب إصدار SDK المثبت على السيرفر
+      - name: Check .NET on runner
+        shell: pwsh
+        run: dotnet --info
 
       - name: Publish Backend
         run: dotnet publish ./BE/BE.csproj -c Release -o ./artifacts/be
@@ -26,18 +25,25 @@ jobs:
         shell: pwsh
         run: |
           $target = "C:\inetpub\wwwroot\Marsa"
+          $poolName = "Marsa"
           Import-Module WebAdministration
 
-          Stop-WebAppPool -Name "Marsa" -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
 
-          robocopy ".\artifacts\be" $target /MIR /NFL /NDL /NJH /NJS
-          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+          try {
+            Stop-WebAppPool -Name $poolName -ErrorAction SilentlyContinue
 
-          # لو Blazor WASM مخدم من نفس الـ Backend على الـ root:
-          # robocopy ".\artifacts\fe\wwwroot" "$target\wwwroot" /MIR /NFL /NDL /NJH /NJS
+            robocopy ".\artifacts\be" $target /MIR /NFL /NDL /NJH /NJS
+            if ($LASTEXITCODE -ge 8) { throw "robocopy BE failed with exit code $LASTEXITCODE" }
 
-          # لو الـ FE هيكون تحت مسار فرعي أو فولدر منفصل في IIS:
-          robocopy ".\artifacts\fe\wwwroot" "$target\app" /MIR /NFL /NDL /NJH /NJS
-          if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
+            # لو Blazor WASM مخدم من نفس الـ Backend على الـ root:
+            # robocopy ".\artifacts\fe\wwwroot" "$target\wwwroot" /MIR /NFL /NDL /NJH /NJS
+            # if ($LASTEXITCODE -ge 8) { throw "robocopy FE wwwroot failed with exit code $LASTEXITCODE" }
 
-          Start-WebAppPool -Name "Marsa"
+            # لو الـ FE هيكون تحت مسار فرعي أو فولدر منفصل في IIS:
+            robocopy ".\artifacts\fe\wwwroot" "$target\app" /MIR /NFL /NDL /NJH /NJS
+            if ($LASTEXITCODE -ge 8) { throw "robocopy FE app failed with exit code $LASTEXITCODE" }
+          }
+          finally {
+            Start-WebAppPool -Name $poolName -ErrorAction SilentlyContinue
+          }
