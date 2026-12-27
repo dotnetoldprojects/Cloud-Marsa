@@ -24,26 +24,69 @@ jobs:
       - name: Deploy to IIS (Marsa)
         shell: powershell
         run: |
+          $ErrorActionPreference = "Stop"
           $target = "C:\inetpub\wwwroot\Marsa"
           $poolName = "Marsa"
-          Import-Module WebAdministration
+          $appcmd = "$env:windir\System32\inetsrv\appcmd.exe"
+
+          if (-not (Test-Path $appcmd)) {
+            throw "appcmd.exe not found at $appcmd"
+          }
 
           New-Item -ItemType Directory -Force -Path $target | Out-Null
 
-          try {
-            Stop-WebAppPool -Name $poolName -ErrorAction SilentlyContinue
+          function Get-PoolState([string]$Name) {
+            $out = & $appcmd list apppool "$Name" /text:state 2>$null
+            if ($LASTEXITCODE -ne 0 -or -not $out) { return "" }
+            return (($out | Select-Object -First 1) -as [string]).Trim()
+          }
 
-            robocopy ".\artifacts\be" $target /MIR /NFL /NDL /NJH /NJS
+          function Wait-PoolState([string]$ExpectedState, [int]$TimeoutSec = 30) {
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            while ($sw.Elapsed.TotalSeconds -lt $TimeoutSec) {
+              $state = Get-PoolState $poolName
+              if ($state -eq $ExpectedState) { return $true }
+              Start-Sleep -Milliseconds 500
+            }
+            return $false
+          }
+
+          $poolExisted = [bool](Get-PoolState $poolName)
+
+          try {
+            if ($poolExisted) {
+              $current = Get-PoolState $poolName
+              if ($current -ne "Stopped") {
+                & $appcmd stop apppool /apppool.name:"$poolName" | Out-Null
+                if (-not (Wait-PoolState "Stopped" 30)) {
+                  Write-Warning "AppPool '$poolName' did not reach Stopped state within timeout."
+                }
+              }
+            }
+
+            robocopy ".\artifacts\be" $target /MIR /XD "app" /XF "appsettings.Production.json" /NFL /NDL /NJH /NJS
             if ($LASTEXITCODE -ge 8) { throw "robocopy BE failed with exit code $LASTEXITCODE" }
 
-            # لو Blazor WASM مخدم من نفس الـ Backend على الـ root:
-            # robocopy ".\artifacts\fe\wwwroot" "$target\wwwroot" /MIR /NFL /NDL /NJH /NJS
-            # if ($LASTEXITCODE -ge 8) { throw "robocopy FE wwwroot failed with exit code $LASTEXITCODE" }
+            $feWwwroot = ".\artifacts\fe\wwwroot"
+            if (-not (Test-Path $feWwwroot)) {
+              $feWwwroot = ".\artifacts\fe\publish\wwwroot"
+            }
 
-            # لو الـ FE هيكون تحت مسار فرعي أو فولدر منفصل في IIS:
-            robocopy ".\artifacts\fe\wwwroot" "$target\app" /MIR /NFL /NDL /NJH /NJS
-            if ($LASTEXITCODE -ge 8) { throw "robocopy FE app failed with exit code $LASTEXITCODE" }
+            if (Test-Path $feWwwroot) {
+              robocopy $feWwwroot "$target\app" /MIR /NFL /NDL /NJH /NJS
+              if ($LASTEXITCODE -ge 8) { throw "robocopy FE app failed with exit code $LASTEXITCODE" }
+            }
+            else {
+              throw "Frontend wwwroot output was not found under .\artifacts\fe"
+            }
           }
           finally {
-            Start-WebAppPool -Name $poolName -ErrorAction SilentlyContinue
+            if ($poolExisted) {
+              $finalState = Get-PoolState $poolName
+              if ($finalState -ne "Started") {
+                Start-Sleep -Seconds 2
+                & $appcmd start apppool /apppool.name:"$poolName" | Out-Null
+                [void](Wait-PoolState "Started" 30)
+              }
+            }
           }
