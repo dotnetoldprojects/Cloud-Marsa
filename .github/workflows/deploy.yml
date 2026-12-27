@@ -34,6 +34,7 @@ jobs:
           }
 
           New-Item -ItemType Directory -Force -Path $target | Out-Null
+          New-Item -ItemType Directory -Force -Path "$target\App_Data\keys" | Out-Null
 
           function Get-PoolState([string]$Name) {
             $out = & $appcmd list apppool "$Name" /text:state 2>$null
@@ -64,8 +65,15 @@ jobs:
               }
             }
 
-            robocopy ".\artifacts\be" $target /MIR /XD "app" /XF "appsettings.Production.json" /NFL /NDL /NJH /NJS
+            # استثناء app و App_Data وملفات appsettings عشان ميتسحوش أو يتكتب فوقهم
+            robocopy ".\artifacts\be" $target /MIR `
+              /XD "app" "App_Data" "logs" `
+              /XF "appsettings.json" "appsettings.Development.json" "appsettings.Production.json" `
+              /NFL /NDL /NJH /NJS
             if ($LASTEXITCODE -ge 8) { throw "robocopy BE failed with exit code $LASTEXITCODE" }
+
+            # تأكيد صلاحيات App_Data\keys بعد النشر
+            icacls "$target\App_Data" /grant "IIS AppPool\$poolName:(OI)(CI)M" /T | Out-Null
 
             $feWwwroot = ".\artifacts\fe\wwwroot"
             if (-not (Test-Path $feWwwroot)) {
