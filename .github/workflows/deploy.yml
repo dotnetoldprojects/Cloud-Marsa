@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check .NET on runner
-        shell: pwsh
+        shell: powershell
         run: dotnet --info
 
       - name: Publish Backend
@@ -22,7 +22,7 @@ jobs:
         run: dotnet publish ./FE/FE.csproj -c Release -o ./artifacts/fe
 
       - name: Deploy to IIS (Marsa)
-        shell: pwsh
+        shell: powershell
         run: |
           $target = "C:\inetpub\wwwroot\Marsa"
           $poolName = "Marsa"
